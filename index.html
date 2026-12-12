@@ -22,7 +22,7 @@
 
     <!-- Favicon Brand Asset -->
     <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304101f'/%3E%3Cpolygon points='32,8 54,20 54,44 32,56 10,44 10,20' fill='none' stroke='%2367e8f9' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2367e8f9'/%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cmask id='fmFav'%3E%3Crect width='100' height='100' fill='black'/%3E%3Ccircle cx='50' cy='50' r='27' fill='white'/%3E%3Cg fill='white' stroke='black' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z'/%3E%3Cpath d='M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z' transform='rotate(45 50 50)'/%3E%3Cpath d='M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z' transform='rotate(90 50 50)'/%3E%3Cpath d='M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z' transform='rotate(135 50 50)'/%3E%3Cpath d='M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z' transform='rotate(180 50 50)'/%3E%3Cpath d='M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z' transform='rotate(225 50 50)'/%3E%3Cpath d='M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z' transform='rotate(270 50 50)'/%3E%3Cpath d='M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z' transform='rotate(315 50 50)'/%3E%3C/g%3E%3Cpath d='M50 35.5 Q53 40.5 59 38.5 Q57.5 44 64.5 50 Q58 53.5 59 61.5 Q53 59 50 64.5 Q47 59 41 61.5 Q42.5 56 35.5 50 Q42 46.5 41 38.5 Q47 40.5 50 35.5 Z' fill='black'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%231B48E8'/%3E%3Crect width='100' height='100' fill='%23FFFFFF' mask='url(%23fmFav)'/%3E%3C/svg%3E">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -2410,12 +2410,16 @@
         }
 
         .custom-scrollbar::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
+            background: rgba(15, 23, 42, 0.04);
         }
 
         .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #000000;
+            background: rgba(15, 23, 42, 0.22);
             border-radius: 999px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(15, 23, 42, 0.38);
         }
 
         /* Ensure input elements have at least 16px font size on mobile/iOS to prevent zooming */
@@ -2726,19 +2730,19 @@
 
         /* Staggered Scroll-Reveal Delays */
         .reveal-delay-100 {
-            transition-delay: 100ms !important;
+            transition-delay: 50ms !important;
         }
 
         .reveal-delay-200 {
-            transition-delay: 200ms !important;
+            transition-delay: 100ms !important;
         }
 
         .reveal-delay-300 {
-            transition-delay: 300ms !important;
+            transition-delay: 150ms !important;
         }
 
         .reveal-delay-400 {
-            transition-delay: 400ms !important;
+            transition-delay: 200ms !important;
         }
 
         /* Interactive Depth Spotlight & 3D Elevation for 3 Core Service Cards */
@@ -7809,7 +7813,7 @@
             }
         }
 
-        @media (min-width: 1031px) and (max-width: 1220px) {
+        @media (min-width: 1031px) and (max-width: 1280px) {
             #home.skiper-hero-stage .navrow {
                 padding: 0 14px !important;
                 gap: 10px !important;
@@ -7820,8 +7824,8 @@
             }
 
             #home.skiper-hero-stage .links a:not(.enroll) {
-                font-size: 10px !important;
-                padding: 0 3px !important;
+                font-size: 10.5px !important;
+                padding: 0 4px !important;
                 letter-spacing: 0.02em !important;
                 white-space: nowrap !important;
             }
@@ -7861,12 +7865,29 @@
                 border-radius: 50% !important;
             }
 
+            #home.skiper-hero-stage .navrow[data-open="true"] .logo {
+                position: fixed !important;
+                top: max(19px, calc(var(--sai-top) + 17px)) !important;
+                left: 16px !important;
+                z-index: 100002 !important;
+            }
+
+            #home.skiper-hero-stage .navrow[data-open="true"] .burger {
+                position: fixed !important;
+                top: max(14px, calc(var(--sai-top) + 12px)) !important;
+                right: 16px !important;
+                z-index: 100002 !important;
+                background: rgba(255, 255, 255, 0.18) !important;
+                border-color: rgba(255, 255, 255, 0.48) !important;
+            }
+
             #home.skiper-hero-stage .burger span {
                 background: var(--fm-white) !important;
             }
 
             #home.skiper-hero-stage .links {
                 background: linear-gradient(180deg, #1B48E8 0%, #12319E 100%) !important;
+                padding-top: max(84px, calc(var(--sai-top) + 80px)) !important;
             }
 
             #home.skiper-hero-stage .links a,
@@ -8076,9 +8097,13 @@
 
         #cards-container .card-motion {
             border-radius: 0 !important;
-            background-color: #E2E4EC !important;
+            background: linear-gradient(180deg, #163CC1 0%, #0D2378 100%) !important;
             border: 1px solid rgba(255, 255, 255, 0.28);
             box-shadow: 0 12px 28px rgba(8, 22, 82, 0.28);
+        }
+
+        #cards-container .card-img {
+            color: transparent;
         }
 
         #cards-container .card-motion.is-active {
@@ -8343,8 +8368,8 @@
 
         .reveal {
             opacity: 0;
-            transform: translate3d(0, 14px, 0);
-            transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            transform: translate3d(0, 12px, 0);
+            transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
             will-change: opacity, transform;
         }
 
@@ -8527,8 +8552,20 @@
             transition-duration: 0.14s !important;
         }
 
+        #website-dev-package-card.fm-navy-card {
+            background-color: var(--fm-navy) !important;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px) !important;
+            background-size: 38px 38px !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            color: var(--fm-white) !important;
+            box-shadow: 0 20px 48px rgba(18, 49, 158, 0.22) !important;
+        }
+
         #website-dev-package-card.fm-navy-card:hover {
             background-color: var(--fm-navy) !important;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px) !important;
+            background-size: 38px 38px !important;
+            border-color: rgba(255, 255, 255, 0.42) !important;
             transform: translate3d(0, -3px, 0) !important;
             box-shadow: 0 24px 52px rgba(18, 49, 158, 0.28) !important;
         }
@@ -8614,13 +8651,21 @@
             color: #0B0B0F !important;
         }
 
-        .site-footer .brand-mark svg polygon,
-        .site-footer .brand-mark svg circle {
-            stroke: #1B48E8 !important;
+        .site-footer .brand-mark {
+            width: 36px !important;
+            height: 36px !important;
+            color: #0B0B0F !important;
+            filter: none !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
-        .site-footer .brand-mark svg circle {
-            fill: #1B48E8 !important;
+        .site-footer .brand-mark svg {
+            width: 36px;
+            height: 36px;
+            display: block;
         }
 
         .site-footer .subscribe {
@@ -9392,8 +9437,29 @@
             }
         }
 
-        /* Ultra-Narrow Phones (max-width: 360px) */
-        @media (max-width: 360px) {
+        /* Ultra-Narrow Phones (max-width: 374px) */
+        @media (max-width: 374px) {
+            #regionBanner {
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+            }
+
+            #regionBanner .flex-nowrap {
+                gap: 5px !important;
+            }
+
+            #regionBannerSelect {
+                font-size: 11px !important;
+                padding-left: 8px !important;
+                padding-right: 22px !important;
+            }
+
+            #regionBanner button[onclick="applySelectedRegion()"] {
+                font-size: 11px !important;
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+
             #home.skiper-hero-stage .eyebrow {
                 font-size: 9px !important;
                 letter-spacing: 0.03em !important;
@@ -9433,7 +9499,7 @@
             <p class="font-sans text-[11.5px] sm:text-[13px] text-[#d2d2d7] leading-tight select-none">
                 Choose another country or region to see price specific to your location and currency.
             </p>
-            <div class="flex items-center justify-center gap-2 flex-wrap sm:flex-nowrap shrink-0">
+            <div class="flex items-center justify-center gap-2 flex-nowrap shrink-0">
                 <div class="relative inline-block">
                     <select id="regionBannerSelect" name="regionBannerSelect"
                         onchange="handleRegionSelectChange(this.value)"
@@ -9559,7 +9625,7 @@
                         <span class="ent-mask"><span class="ent-line">FORGE SOFTWARES • SCALE YOUR BRAND</span></span>
                     </div>
                     <h1 class="col title mb-1 text-2xl sm:text-4xl lg:text-5xl font-light">
-                        <span class="ent-mask"><span class="ent-line">Build your website now.</span></span>
+                        <span class="ent-mask"><span class="ent-line">Sovereign the softwares</span></span>
                     </h1>
                     <div class="col rule my-1.5"><span></span></div>
                     <p class="col lede max-w-xl mx-auto mb-2.5 text-xs sm:text-sm font-normal">
@@ -11257,13 +11323,43 @@
                 <div class="brand">
                     <div class="brand-lockup">
                         <div class="brand-mark">
-                            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg"
-                                class="w-full h-auto">
-                                <polygon points="30,4 54,18 54,42 30,56 6,42 6,18" stroke="var(--ink)"
-                                    stroke-width="2.5" fill="rgba(23, 90, 103, 0.08)" />
-                                <polygon points="30,13 46,22 46,38 30,47 14,38 14,22" stroke="var(--ink)"
-                                    stroke-width="2" />
-                                <circle cx="30" cy="30" r="4" fill="var(--ink)" />
+                            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"
+                                class="w-full h-auto" aria-hidden="true">
+                                <defs>
+                                    <mask id="forgeFooterMask">
+                                        <rect width="100" height="100" fill="black" />
+                                        <circle cx="50" cy="50" r="27" fill="white" />
+                                        <g fill="white" stroke="black" stroke-width="3" stroke-linejoin="round">
+                                            <path
+                                                d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z" />
+                                            <path
+                                                d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                transform="rotate(45 50 50)" />
+                                            <path
+                                                d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                transform="rotate(90 50 50)" />
+                                            <path
+                                                d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                transform="rotate(135 50 50)" />
+                                            <path
+                                                d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                transform="rotate(180 50 50)" />
+                                            <path
+                                                d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                transform="rotate(225 50 50)" />
+                                            <path
+                                                d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                transform="rotate(270 50 50)" />
+                                            <path
+                                                d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                transform="rotate(315 50 50)" />
+                                        </g>
+                                        <path
+                                            d="M50 35.5 Q53 40.5 59 38.5 Q57.5 44 64.5 50 Q58 53.5 59 61.5 Q53 59 50 64.5 Q47 59 41 61.5 Q42.5 56 35.5 50 Q42 46.5 41 38.5 Q47 40.5 50 35.5 Z"
+                                            fill="black" />
+                                    </mask>
+                                </defs>
+                                <rect width="100" height="100" fill="currentColor" mask="url(#forgeFooterMask)" />
                             </svg>
                         </div>
                         <h3 class="brand-name">Forge Softwares</h3>
@@ -11661,8 +11757,8 @@
                 <!-- Blog Search & Filter Bar -->
                 <div class="bg-[#ffffff] px-4 sm:px-8 py-4 sm:py-5 border-b border-[#E6E7EC]">
                     <div
-                        class="max-w-4xl mx-auto flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-                        <div class="relative flex-1 max-w-md">
+                        class="max-w-4xl mx-auto flex flex-col gap-3">
+                        <div class="relative w-full">
                             <div
                                 class="claude-search-bar rounded-full flex items-center px-3.5 py-2 sm:py-2.5 gap-2.5 bg-white">
                                 <svg class="w-4 h-4 text-[#1B48E8] shrink-0 pointer-events-none" viewBox="0 0 24 24"
@@ -11679,7 +11775,7 @@
                                     class="hidden text-[#71717A] hover:text-[#0B0B0F] text-base p-1 cursor-pointer focus:outline-none">&times;</button>
                             </div>
                         </div>
-                        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="blogFilterContainer">
+                        <div class="flex items-center flex-wrap gap-2" id="blogFilterContainer">
                             <button type="button" class="claude-chip blogFilterBtn active" data-filter="all">All
                                 Guides</button>
                             <button type="button" class="claude-chip blogFilterBtn" data-filter="business">
@@ -12350,8 +12446,8 @@
                                     <span>Professional Gym Website</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    A modern, responsive website showcasing your gym, facilities, training services,
-                                    membership options and contact information.
+                                    A custom responsive website showcasing your gym brand, facilities, trainers and
+                                    programmes.
                                 </span>
                             </li>
                             <li
@@ -12363,11 +12459,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Membership Plans</span>
+                                    <span>Membership Plans Showcase</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Dedicated membership sections displaying available plans, pricing, benefits and
-                                    membership details.
+                                    Present membership plans, training options and key benefits clearly to prospective
+                                    members.
                                 </span>
                             </li>
                             <li
@@ -12379,11 +12475,10 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Member Enquiry System</span>
+                                    <span>Online Enquiry Form</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    A simple enquiry system that allows potential members to contact your gym
-                                    directly through your website.
+                                    Capture prospective member details seamlessly through a dedicated enquiry workflow.
                                 </span>
                             </li>
                             <li
@@ -12398,8 +12493,7 @@
                                     <span>WhatsApp Integration</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Connect your website with WhatsApp so prospective members can reach your team
-                                    easily.
+                                    Allow visitors to connect directly with your gym team on WhatsApp with one tap.
                                 </span>
                             </li>
                             <li
@@ -13813,6 +13907,7 @@
                         img.dataset.fbApplied = "1";
                         img.src = image.fallback;
                     } else {
+                        img.style.opacity = "0";
                         img.classList.add("is-loaded");
                     }
                 };
@@ -14123,7 +14218,10 @@
                 } else {
                     document.body.classList.remove('nav-open');
                     document.documentElement.style.overflow = '';
-                    document.body.style.overflow = '';
+                    const hasOpenModal = document.querySelector('#enquiryModal:not(.hidden), #successModal:not(.hidden), #blogModal:not(.hidden), #packageDetailModal:not(.hidden)');
+                    if (!hasOpenModal) {
+                        document.body.style.overflow = '';
+                    }
                 }
             }
 
@@ -14861,6 +14959,7 @@
                 }, { threshold: 0.01, rootMargin: "120px 0px" });
                 reveals.forEach(r => revealObserver.observe(r));
                 window.addEventListener('scroll', revealVisibleInViewport, { passive: true });
+                window.addEventListener('resize', revealVisibleInViewport, { passive: true });
                 requestAnimationFrame(revealVisibleInViewport);
             } else {
                 reveals.forEach(r => r.classList.add("active"));
@@ -14988,10 +15087,15 @@
                     match.link.setAttribute('aria-current', 'page');
                     applySectionSeo(match.sec);
                     match.sec.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+                    if (typeof revealVisibleInViewport === 'function') revealVisibleInViewport();
                 } else {
                     try {
                         const sec = document.querySelector(targetId);
-                        if (sec) applySectionSeo(sec);
+                        if (sec) {
+                            applySectionSeo(sec);
+                            sec.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+                        }
+                        if (typeof revealVisibleInViewport === 'function') revealVisibleInViewport();
                     } catch (e) { }
                 }
             }
