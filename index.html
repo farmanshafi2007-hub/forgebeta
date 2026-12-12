@@ -69,11 +69,11 @@
 
     <!-- Typography System: Non-blocking Font Loading -->
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&family=Prata&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
         media="print" onload="this.media='all'">
     <noscript>
         <link
-            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Geist:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Orbitron:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&family=Prata&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
             rel="stylesheet">
     </noscript>
 
@@ -476,7 +476,7 @@
             --rule: rgba(255, 255, 255, 0.23);
             --btn-ink: #0B0B0F;
 
-            --font-serif: 'Newsreader', Georgia, serif;
+            --font-serif: 'Instrument Serif', Georgia, serif;
             --font-body: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-logo: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -3004,7 +3004,7 @@
            CLAUDE WEBSITE EDITORIAL DESIGN SYSTEM & MOBILE FLUIDITY
         ═══════════════════════════════════════════════════════════════ */
         :root {
-            --font-claude-serif: 'Newsreader', Georgia, serif;
+            --font-claude-serif: 'Instrument Serif', Georgia, serif;
             --font-claude-sans: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
             --claude-bg: #FFFFFF;
             --claude-card: #FFFFFF;
@@ -7526,14 +7526,14 @@
         .font-bubbledot,
         .font-serif,
         .font-claude-serif {
-            font-family: 'Newsreader', Georgia, serif !important;
+            font-family: 'Instrument Serif', Georgia, serif !important;
         }
 
         .font-bubbledot {
-            font-weight: 300 !important;
-            letter-spacing: -0.045em !important;
+            font-weight: 400 !important;
+            letter-spacing: -0.025em !important;
             text-transform: none !important;
-            line-height: 1.02 !important;
+            line-height: 1.04 !important;
         }
 
         .font-sans,
@@ -7696,17 +7696,21 @@
             height: 32px;
             border-radius: 50%;
             background: var(--fm-white);
-            color: var(--fm-blue);
+            color: var(--fm-ink);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            box-shadow: 0 1px 3px rgba(11, 11, 15, 0.14);
         }
 
         #home.skiper-hero-stage .logo .fm-brand-disc svg {
-            width: 17px;
-            height: 17px;
-            fill: var(--fm-blue);
+            width: 22px;
+            height: 22px;
+            color: var(--fm-ink);
+            fill: currentColor;
+            display: block;
+            flex-shrink: 0;
         }
 
         #home.skiper-hero-stage .logo i {
@@ -7945,11 +7949,11 @@
         }
 
         #home.skiper-hero-stage h1.title {
-            font-family: 'Newsreader', Georgia, serif !important;
-            font-weight: 300 !important;
-            font-size: clamp(2.65rem, 5.4vw, 4.35rem) !important;
-            line-height: 0.99 !important;
-            letter-spacing: -0.05em !important;
+            font-family: 'Instrument Serif', Georgia, serif !important;
+            font-weight: 400 !important;
+            font-size: clamp(2.85rem, 5.6vw, 4.65rem) !important;
+            line-height: 1.01 !important;
+            letter-spacing: -0.028em !important;
             color: var(--fm-white) !important;
             text-shadow: none !important;
             text-transform: none !important;
@@ -8323,7 +8327,7 @@
            6. SECTION-BY-SECTION FLOWMEAD THEME OVERRIDES
            ====================================================================== */
 
-        /* Clean Section Separators & Surfaces */
+        /* Clean Section Separators, Visibility & Native Apple Scroll Reveal */
         #services-preview,
         #what-we-do,
         #manifesto,
@@ -8334,6 +8338,19 @@
             background-image: none !important;
             border-bottom: 1px solid #E6E7EC !important;
             color: var(--fm-ink) !important;
+            content-visibility: visible !important;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0);
+            transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1 !important;
+            transform: translate3d(0, 0, 0) !important;
         }
 
         #services-preview,
@@ -8411,8 +8428,8 @@
         /* Section 5: #manifesto */
         #manifesto h2 {
             color: var(--fm-ink) !important;
-            font-weight: 300 !important;
-            letter-spacing: -0.045em !important;
+            font-weight: 400 !important;
+            letter-spacing: -0.025em !important;
         }
 
         /* Section 6: #roadmap (Flowmead Dotted Workflow Canvas + Step Nodes) */
@@ -8488,32 +8505,36 @@
             border-radius: 0 !important;
             background: var(--fm-white) !important;
             border: 1px solid var(--fm-border) !important;
-            box-shadow: 0 4px 18px rgba(11, 11, 15, 0.04) !important;
+            box-shadow: 0 2px 10px rgba(11, 11, 15, 0.03) !important;
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
 
-        .apple-package-card::before {
-            background: conic-gradient(from var(--forge-corner-angle, 0deg),
-                    #E2E3E9 0deg,
-                    #E2E3E9 32deg,
-                    #1B48E8 54deg,
-                    #8B5CF6 74deg,
-                    #E2E3E9 98deg,
-                    #E2E3E9 212deg,
-                    #1B48E8 234deg,
-                    #8B5CF6 254deg,
-                    #E2E3E9 278deg,
-                    #E2E3E9 360deg) !important;
-        }
-
+        .apple-package-card::before,
         .apple-package-card::after {
-            background:
-                radial-gradient(120px circle at 0% 0%, rgba(27, 72, 232, 0.08), transparent 70%),
-                radial-gradient(120px circle at 100% 100%, rgba(139, 92, 246, 0.08), transparent 70%) !important;
+            display: none !important;
+            animation: none !important;
         }
 
         .apple-package-card:hover {
             background: #FFFFFF !important;
-            box-shadow: 0 20px 40px -14px rgba(18, 49, 158, 0.18) !important;
+            border-color: var(--fm-blue) !important;
+            transform: translate3d(0, -3px, 0) !important;
+            box-shadow: 0 18px 36px -14px rgba(18, 49, 158, 0.16) !important;
+        }
+
+        .apple-package-card:active {
+            transform: translate3d(0, -1px, 0) scale(0.988) !important;
+            transition-duration: 0.14s !important;
+        }
+
+        #website-dev-package-card.fm-navy-card:hover {
+            background-color: var(--fm-navy) !important;
+            transform: translate3d(0, -3px, 0) !important;
+            box-shadow: 0 24px 52px rgba(18, 49, 158, 0.28) !important;
+        }
+
+        #website-dev-package-card.fm-navy-card:active {
+            transform: translate3d(0, -1px, 0) scale(0.99) !important;
         }
 
         .apple-package-card .apple-title {
@@ -8587,9 +8608,9 @@
         }
 
         .site-footer .brand-name {
-            font-family: 'Newsreader', Georgia, serif !important;
+            font-family: 'Instrument Serif', Georgia, serif !important;
             font-weight: 400 !important;
-            letter-spacing: -0.03em !important;
+            letter-spacing: -0.02em !important;
             color: #0B0B0F !important;
         }
 
@@ -8646,10 +8667,10 @@
         }
 
         #enquiryContent>div:first-child h3 {
-            font-family: 'Newsreader', Georgia, serif !important;
-            font-weight: 300 !important;
+            font-family: 'Instrument Serif', Georgia, serif !important;
+            font-weight: 400 !important;
             text-transform: none !important;
-            letter-spacing: -0.03em !important;
+            letter-spacing: -0.02em !important;
         }
 
         #enquiryForm .relative.rounded-2xl {
@@ -8828,81 +8849,284 @@
         /* ======================================================================
            9. MISSING STATIC UTILITY CLASS POLYFILLS FOR FLOWMEAD TOKENS
            ====================================================================== */
-        .selection\:bg-\[\#1B48E8\]::selection { background-color: #1B48E8; }
-        .selection\:text-white::selection { color: #FFFFFF; }
-        .text-\[\#0B0B0F\] { color: #0B0B0F; }
-        .text-\[\#52525B\] { color: #52525B; }
-        .text-\[\#71717A\] { color: #71717A; }
-        .text-\[\#3F3F46\] { color: #3F3F46; }
-        .text-\[\#1B48E8\] { color: #1B48E8; }
-        .text-\[\#15803D\] { color: #15803D; }
-        .text-\[\#6D28D9\] { color: #6D28D9; }
-        .text-\[\#C25E14\] { color: #C25E14; }
-        .text-\[\#D4D4D8\] { color: #D4D4D8; }
-        .text-white\/75 { color: rgba(255, 255, 255, 0.75); }
-        .text-white\/80 { color: rgba(255, 255, 255, 0.8); }
-        .text-white\/85 { color: rgba(255, 255, 255, 0.85); }
-        .text-white\/90 { color: rgba(255, 255, 255, 0.9); }
-        .bg-\[\#0B0B0F\] { background-color: #0B0B0F; }
-        .bg-\[\#FAFAFB\] { background-color: #FAFAFB; }
-        .bg-\[\#F2F3F6\] { background-color: #F2F3F6; }
-        .bg-\[\#1B48E8\] { background-color: #1B48E8; }
-        .bg-\[\#DCFCE7\] { background-color: #DCFCE7; }
-        .bg-\[\#EEF2FF\] { background-color: #EEF2FF; }
-        .bg-\[\#4ADE80\] { background-color: #4ADE80; }
-        .bg-\[\#15803D\] { background-color: #15803D; }
-        .bg-\[\#8B5CF6\] { background-color: #8B5CF6; }
-        .bg-\[\#E8853A\] { background-color: #E8853A; }
-        .bg-\[\#F3EEFF\] { background-color: #F3EEFF; }
-        .bg-\[\#FFF1E6\] { background-color: #FFF1E6; }
-        .bg-emerald-600 { background-color: #059669; }
-        .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
-        .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
-        .bg-white\/25 { background-color: rgba(255, 255, 255, 0.25); }
-        .border-\[\#E6E7EC\] { border-color: #E6E7EC; }
-        .border-\[\#E2E3E9\] { border-color: #E2E3E9; }
-        .border-\[\#F0F1F5\] { border-color: #F0F1F5; }
-        .border-\[\#BBF7D0\] { border-color: #BBF7D0; }
-        .border-\[\#1B48E8\]\/20 { border-color: rgba(27, 72, 232, 0.2); }
-        .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
-        .border-white\/25 { border-color: rgba(255, 255, 255, 0.25); }
-        .border-emerald-200 { border-color: #A7F3D0; }
-        .hover\:bg-\[\#1B48E8\]:hover { background-color: #1B48E8; color: #FFFFFF; }
-        .hover\:border-\[\#1B48E8\]:hover { border-color: #1B48E8; }
-        .hover\:bg-\[\#BBF7D0\]:hover { background-color: #BBF7D0; }
-        .hover\:bg-\[\#EEF2FF\]:hover { background-color: #EEF2FF; }
-        .hover\:bg-\[\#F4F5F8\]:hover { background-color: #F4F5F8; }
-        .hover\:bg-\[\#E4E4E7\]:hover { background-color: #E4E4E7; }
-        .hover\:bg-\[\#F2F3F6\]:hover { background-color: #F2F3F6; }
-        .hover\:bg-white:hover { background-color: #FFFFFF; }
-        .hover\:text-\[\#0B0B0F\]:hover { color: #0B0B0F; }
-        .hover\:text-\[\#1B48E8\]:hover { color: #1B48E8; }
-        .group:hover .group-hover\:text-\[\#1B48E8\] { color: #1B48E8; }
-        .placeholder-\[\#71717A\]::placeholder { color: #71717A; }
-        .font-light { font-weight: 300; }
-        .opacity-80 { opacity: 0.8; }
-        .w-1\.5 { width: 0.375rem; }
-        .h-1\.5 { height: 0.375rem; }
-        .w-\[95\%\] { width: 95%; }
-        .w-\[90\%\] { width: 90%; }
-        .break-all { word-break: break-all; }
-        .my-7 { margin-top: 1.75rem; margin-bottom: 1.75rem; }
-        .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
+        .selection\:bg-\[\#1B48E8\]::selection {
+            background-color: #1B48E8;
+        }
+
+        .selection\:text-white::selection {
+            color: #FFFFFF;
+        }
+
+        .text-\[\#0B0B0F\] {
+            color: #0B0B0F;
+        }
+
+        .text-\[\#52525B\] {
+            color: #52525B;
+        }
+
+        .text-\[\#71717A\] {
+            color: #71717A;
+        }
+
+        .text-\[\#3F3F46\] {
+            color: #3F3F46;
+        }
+
+        .text-\[\#1B48E8\] {
+            color: #1B48E8;
+        }
+
+        .text-\[\#15803D\] {
+            color: #15803D;
+        }
+
+        .text-\[\#6D28D9\] {
+            color: #6D28D9;
+        }
+
+        .text-\[\#C25E14\] {
+            color: #C25E14;
+        }
+
+        .text-\[\#D4D4D8\] {
+            color: #D4D4D8;
+        }
+
+        .text-white\/75 {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .text-white\/80 {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .text-white\/85 {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .text-white\/90 {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .bg-\[\#0B0B0F\] {
+            background-color: #0B0B0F;
+        }
+
+        .bg-\[\#FAFAFB\] {
+            background-color: #FAFAFB;
+        }
+
+        .bg-\[\#F2F3F6\] {
+            background-color: #F2F3F6;
+        }
+
+        .bg-\[\#1B48E8\] {
+            background-color: #1B48E8;
+        }
+
+        .bg-\[\#DCFCE7\] {
+            background-color: #DCFCE7;
+        }
+
+        .bg-\[\#EEF2FF\] {
+            background-color: #EEF2FF;
+        }
+
+        .bg-\[\#4ADE80\] {
+            background-color: #4ADE80;
+        }
+
+        .bg-\[\#15803D\] {
+            background-color: #15803D;
+        }
+
+        .bg-\[\#8B5CF6\] {
+            background-color: #8B5CF6;
+        }
+
+        .bg-\[\#E8853A\] {
+            background-color: #E8853A;
+        }
+
+        .bg-\[\#F3EEFF\] {
+            background-color: #F3EEFF;
+        }
+
+        .bg-\[\#FFF1E6\] {
+            background-color: #FFF1E6;
+        }
+
+        .bg-emerald-600 {
+            background-color: #059669;
+        }
+
+        .bg-white\/10 {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .bg-white\/15 {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .bg-white\/25 {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .border-\[\#E6E7EC\] {
+            border-color: #E6E7EC;
+        }
+
+        .border-\[\#E2E3E9\] {
+            border-color: #E2E3E9;
+        }
+
+        .border-\[\#F0F1F5\] {
+            border-color: #F0F1F5;
+        }
+
+        .border-\[\#BBF7D0\] {
+            border-color: #BBF7D0;
+        }
+
+        .border-\[\#1B48E8\]\/20 {
+            border-color: rgba(27, 72, 232, 0.2);
+        }
+
+        .border-white\/15 {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .border-white\/25 {
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .border-emerald-200 {
+            border-color: #A7F3D0;
+        }
+
+        .hover\:bg-\[\#1B48E8\]:hover {
+            background-color: #1B48E8;
+            color: #FFFFFF;
+        }
+
+        .hover\:border-\[\#1B48E8\]:hover {
+            border-color: #1B48E8;
+        }
+
+        .hover\:bg-\[\#BBF7D0\]:hover {
+            background-color: #BBF7D0;
+        }
+
+        .hover\:bg-\[\#EEF2FF\]:hover {
+            background-color: #EEF2FF;
+        }
+
+        .hover\:bg-\[\#F4F5F8\]:hover {
+            background-color: #F4F5F8;
+        }
+
+        .hover\:bg-\[\#E4E4E7\]:hover {
+            background-color: #E4E4E7;
+        }
+
+        .hover\:bg-\[\#F2F3F6\]:hover {
+            background-color: #F2F3F6;
+        }
+
+        .hover\:bg-white:hover {
+            background-color: #FFFFFF;
+        }
+
+        .hover\:text-\[\#0B0B0F\]:hover {
+            color: #0B0B0F;
+        }
+
+        .hover\:text-\[\#1B48E8\]:hover {
+            color: #1B48E8;
+        }
+
+        .group:hover .group-hover\:text-\[\#1B48E8\] {
+            color: #1B48E8;
+        }
+
+        .placeholder-\[\#71717A\]::placeholder {
+            color: #71717A;
+        }
+
+        .font-light {
+            font-weight: 300;
+        }
+
+        .opacity-80 {
+            opacity: 0.8;
+        }
+
+        .w-1\.5 {
+            width: 0.375rem;
+        }
+
+        .h-1\.5 {
+            height: 0.375rem;
+        }
+
+        .w-\[95\%\] {
+            width: 95%;
+        }
+
+        .w-\[90\%\] {
+            width: 90%;
+        }
+
+        .break-all {
+            word-break: break-all;
+        }
+
+        .my-7 {
+            margin-top: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .tracking-\[0\.16em\] {
+            letter-spacing: 0.16em;
+        }
+
         .from-\[\#163CC1\] {
             --tw-gradient-from: #163CC1;
             --tw-gradient-to: rgb(22 60 193 / 0);
             --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
         }
+
         .shadow-\[0_24px_80px_rgba\(11\,11\,15\,0\.25\)\] {
             box-shadow: 0 24px 80px rgba(11, 11, 15, 0.25);
         }
+
         @media (min-width: 640px) {
-            .sm\:break-normal { overflow-wrap: normal; word-break: normal; }
-            .sm\:p-11 { padding: 2.75rem; }
-            .sm\:p-14 { padding: 3.5rem; }
-            .sm\:px-10 { padding-left: 2.5rem; padding-right: 2.5rem; }
-            .sm\:gap-14 { gap: 3.5rem; }
-            .sm\:pr-14 { padding-right: 3.5rem; }
+            .sm\:break-normal {
+                overflow-wrap: normal;
+                word-break: normal;
+            }
+
+            .sm\:p-11 {
+                padding: 2.75rem;
+            }
+
+            .sm\:p-14 {
+                padding: 3.5rem;
+            }
+
+            .sm\:px-10 {
+                padding-left: 2.5rem;
+                padding-right: 2.5rem;
+            }
+
+            .sm\:gap-14 {
+                gap: 3.5rem;
+            }
+
+            .sm\:pr-14 {
+                padding-right: 3.5rem;
+            }
         }
 
         /* ======================================================================
@@ -9072,7 +9296,8 @@
         }
 
         /* Tablet / Small Laptop Refinements (max-width: 1030px) */
-        @media (max-width: 1030px), (max-height: 620px) {
+        @media (max-width: 1030px),
+        (max-height: 620px) {
             #home.skiper-hero-stage .burger {
                 min-width: 44px !important;
                 min-height: 44px !important;
@@ -9096,6 +9321,7 @@
 
         /* Mobile Screens (max-width: 639px) */
         @media (max-width: 639px) {
+
             #regionBannerSelect,
             #regionBanner button[onclick="applySelectedRegion()"],
             #regionBanner button[onclick="dismissRegionBanner()"] {
@@ -9188,1473 +9414,6 @@
         }
     </style>
 
-    <!-- FLOWMEAD UNIFIED DESIGN THEME SYSTEM -->
-    <style id="flowmead-theme">
-        /* ======================================================================
-           1. GLOBAL FLOWMEAD TOKENS, TYPOGRAPHY & ARCHITECTURAL GEOMETRY
-           ====================================================================== */
-        :root {
-            --fm-blue: #1B48E8;
-            --fm-blue-bottom: #2A5BF0;
-            --fm-navy: #12319E;
-            --fm-ink: #0B0B0F;
-            --fm-ink-soft: #3F3F46;
-            --fm-muted: #71717A;
-            --fm-white: #FFFFFF;
-            --fm-surface: #FAFAFB;
-            --fm-canvas: #EFEFF1;
-            --fm-pill: #F2F3F6;
-            --fm-border: #E2E3E9;
-            --fm-border-strong: #D4D4D8;
-            --fm-violet: #8B5CF6;
-            --fm-violet-soft: #F3EEFF;
-            --fm-violet-ink: #6D28D9;
-            --fm-orange: #E8853A;
-            --fm-orange-soft: #FFF1E6;
-            --fm-green: #15803D;
-            --fm-green-bright: #4ADE80;
-            --fm-green-soft: #DCFCE7;
-        }
-
-        html,
-        body {
-            background-color: var(--fm-white) !important;
-            color: var(--fm-ink) !important;
-            font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif !important;
-        }
-
-        ::selection {
-            background: var(--fm-blue);
-            color: var(--fm-white);
-        }
-
-        .pill {
-            border-radius: 9999px !important;
-        }
-
-        .circle {
-            border-radius: 50% !important;
-        }
-
-        .font-bubbledot,
-        .font-serif,
-        .font-claude-serif {
-            font-family: 'Newsreader', Georgia, serif !important;
-        }
-
-        .font-bubbledot {
-            font-weight: 300 !important;
-            letter-spacing: -0.045em !important;
-            text-transform: none !important;
-            line-height: 1.02 !important;
-        }
-
-        .font-sans,
-        .font-claude-sans,
-        .font-mono,
-        .font-logo {
-            font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif !important;
-        }
-
-        .shimmer-btn::after {
-            display: none !important;
-        }
-
-        /* Scroll Progress Bar & Floating Controls */
-        #scrollProgressBar {
-            background: linear-gradient(90deg, #1B48E8 0%, #8B5CF6 60%, #4ADE80 100%) !important;
-            box-shadow: 0 0 10px rgba(27, 72, 232, 0.5) !important;
-        }
-
-        #backToTopBtn {
-            background: var(--fm-ink) !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            border-radius: 50% !important;
-            color: var(--fm-white) !important;
-            box-shadow: 0 10px 28px rgba(11, 11, 15, 0.28) !important;
-        }
-
-        #backToTopBtn:hover {
-            background: var(--fm-blue) !important;
-            border-color: var(--fm-blue) !important;
-            box-shadow: 0 14px 32px rgba(27, 72, 232, 0.42) !important;
-        }
-
-        #backToTopBtn svg,
-        .icon-luminous-cyan {
-            color: currentColor !important;
-            filter: none !important;
-        }
-
-        #globalToast {
-            background: var(--fm-ink) !important;
-            color: var(--fm-white) !important;
-            font-family: 'Geist', sans-serif !important;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-        }
-
-        /* ======================================================================
-           2. REGION BANNER
-           ====================================================================== */
-        #regionBanner {
-            background: var(--fm-ink) !important;
-            color: var(--fm-white) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-            font-family: 'Geist', sans-serif !important;
-        }
-
-        #regionBanner p {
-            color: rgba(255, 255, 255, 0.82) !important;
-        }
-
-        #regionBannerSelect {
-            background: rgba(255, 255, 255, 0.08) !important;
-            border: 1px solid rgba(255, 255, 255, 0.24) !important;
-            border-radius: 0 !important;
-            color: var(--fm-white) !important;
-            font-family: 'Geist', sans-serif !important;
-        }
-
-        #regionBannerSelect option {
-            background: var(--fm-ink);
-            color: var(--fm-white);
-        }
-
-        #regionBanner button[onclick="applySelectedRegion()"] {
-            background: var(--fm-white) !important;
-            color: var(--fm-ink) !important;
-            border-radius: 0 !important;
-            font-weight: 500 !important;
-            box-shadow: none !important;
-        }
-
-        #regionBanner button[onclick="applySelectedRegion()"]:hover {
-            background: #F4F5F8 !important;
-        }
-
-        /* ======================================================================
-           3. HERO SECTION & NAVBAR (FLOWMEAD ROYAL BLUE + GRASS HORIZON)
-           ====================================================================== */
-        #home.stage.skiper-hero-stage {
-            background: linear-gradient(180deg, #1B48E8 0%, #1B48E8 78%, #2A5BF0 100%) !important;
-            color: var(--fm-white) !important;
-            position: relative !important;
-            overflow: hidden !important;
-            padding-bottom: 0 !important;
-            border-bottom: none !important;
-        }
-
-        body.nav-open #home.stage.skiper-hero-stage {
-            overflow: visible !important;
-        }
-
-        #home.skiper-hero-stage .hero-ui {
-            padding-top: calc(84px + var(--sai-top)) !important;
-            padding-bottom: 0 !important;
-            position: relative;
-            z-index: 20 !important;
-            pointer-events: none;
-        }
-
-        /* Navbar */
-        #home.skiper-hero-stage .navbar {
-            position: absolute !important;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 66px !important;
-            padding: 0 !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-            z-index: 50 !important;
-        }
-
-        #home.skiper-hero-stage .navbar::after {
-            display: none !important;
-        }
-
-        #home.skiper-hero-stage .navbar.navbar-scrolled {
-            background: rgba(18, 49, 158, 0.88) !important;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-
-        #home.skiper-hero-stage .navrow {
-            position: relative !important;
-            left: auto !important;
-            right: auto !important;
-            top: auto !important;
-            width: 100%;
-            max-width: 1420px;
-            margin: 0 auto;
-            height: 66px !important;
-            padding: 0 22px !important;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        #home.skiper-hero-stage .logo {
-            position: static !important;
-            color: var(--fm-white) !important;
-            font-family: 'Geist', sans-serif !important;
-            font-size: 18px !important;
-            font-weight: 500 !important;
-            letter-spacing: -0.02em !important;
-            gap: 10px !important;
-        }
-
-        #home.skiper-hero-stage .logo .fm-brand-disc {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--fm-white);
-            color: var(--fm-blue);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        #home.skiper-hero-stage .logo .fm-brand-disc svg {
-            width: 17px;
-            height: 17px;
-            fill: var(--fm-blue);
-        }
-
-        #home.skiper-hero-stage .logo i {
-            color: rgba(255, 255, 255, 0.82) !important;
-            font-weight: 400;
-        }
-
-        @media (min-width: 1031px) {
-            #home.skiper-hero-stage .links {
-                display: flex !important;
-                align-items: center !important;
-                gap: clamp(8px, 1.15vw, 22px) !important;
-            }
-
-            #home.skiper-hero-stage .links a:not(.enroll),
-            #home.skiper-hero-stage .links button.nav-btn {
-                height: 36px !important;
-                min-height: 36px !important;
-                padding: 0 6px !important;
-                border-radius: 0 !important;
-                font-family: 'Geist', sans-serif !important;
-                font-size: clamp(10.5px, 0.78vw, 11.5px) !important;
-                font-weight: 500 !important;
-                text-transform: uppercase !important;
-                letter-spacing: 0.045em !important;
-                color: rgba(255, 255, 255, 0.9) !important;
-                background: transparent !important;
-                transition: opacity 0.2s ease, color 0.2s ease !important;
-            }
-
-            #home.skiper-hero-stage .links a:not(.enroll):hover {
-                color: var(--fm-white) !important;
-                opacity: 0.68 !important;
-                background: transparent !important;
-            }
-
-            #home.skiper-hero-stage .links a[aria-current="page"] {
-                color: var(--fm-white) !important;
-                background: transparent !important;
-                opacity: 1 !important;
-                font-weight: 600 !important;
-            }
-
-            #home.skiper-hero-stage .links a[aria-current="page"]::after {
-                bottom: 2px !important;
-                width: 100% !important;
-                height: 1.5px !important;
-                background: var(--fm-white) !important;
-                border-radius: 0 !important;
-            }
-
-            #home.skiper-hero-stage .links button.nav-btn {
-                height: 38px !important;
-                min-height: 38px !important;
-                padding: 0 15px !important;
-                border: 1px solid rgba(255, 255, 255, 0.28) !important;
-                border-radius: 0 !important;
-                font-size: 12.5px !important;
-                text-transform: none !important;
-                letter-spacing: 0 !important;
-                color: var(--fm-white) !important;
-                margin-left: 4px;
-            }
-
-            #home.skiper-hero-stage .links button.nav-btn:hover {
-                background: rgba(255, 255, 255, 0.12) !important;
-                border-color: rgba(255, 255, 255, 0.5) !important;
-                opacity: 1 !important;
-            }
-
-            #home.skiper-hero-stage .links button.nav-btn svg {
-                color: var(--fm-white) !important;
-            }
-
-            #home.skiper-hero-stage .links a.enroll {
-                margin-left: 2px !important;
-                height: 38px !important;
-                min-height: 38px !important;
-                padding: 0 18px !important;
-                border-radius: 0 !important;
-                background: var(--fm-white) !important;
-                color: var(--fm-ink) !important;
-                font-family: 'Geist', sans-serif !important;
-                font-size: 12.5px !important;
-                font-weight: 500 !important;
-                text-transform: none !important;
-                letter-spacing: -0.01em !important;
-                box-shadow: none !important;
-                border: 1px solid var(--fm-white) !important;
-            }
-
-            #home.skiper-hero-stage .links a.enroll:hover {
-                background: #F4F5F8 !important;
-                transform: none !important;
-                box-shadow: none !important;
-            }
-        }
-
-        @media (max-width: 1030px),
-        (max-height: 620px) {
-            #home.skiper-hero-stage .navbar {
-                height: auto !important;
-                padding: max(10px, var(--sai-top)) 0 8px !important;
-            }
-
-            #home.skiper-hero-stage .navrow {
-                height: 50px !important;
-                padding: 0 16px !important;
-            }
-
-            #home.skiper-hero-stage .burger {
-                background: rgba(255, 255, 255, 0.12) !important;
-                border: 1px solid rgba(255, 255, 255, 0.3) !important;
-                border-radius: 50% !important;
-            }
-
-            #home.skiper-hero-stage .burger span {
-                background: var(--fm-white) !important;
-            }
-
-            #home.skiper-hero-stage .links {
-                background: linear-gradient(180deg, #1B48E8 0%, #12319E 100%) !important;
-            }
-
-            #home.skiper-hero-stage .links a,
-            #home.skiper-hero-stage .links button.nav-btn {
-                border-radius: 0 !important;
-                background: rgba(255, 255, 255, 0.08) !important;
-                border: 1px solid rgba(255, 255, 255, 0.2) !important;
-                color: var(--fm-white) !important;
-                font-family: 'Geist', sans-serif !important;
-                font-weight: 500 !important;
-            }
-
-            #home.skiper-hero-stage .links a[aria-current="page"] {
-                background: rgba(255, 255, 255, 0.2) !important;
-                border-color: var(--fm-white) !important;
-                color: var(--fm-white) !important;
-                box-shadow: none !important;
-            }
-
-            #home.skiper-hero-stage .links a.enroll {
-                border-radius: 0 !important;
-                background: var(--fm-white) !important;
-                color: var(--fm-ink) !important;
-                border: none !important;
-                box-shadow: none !important;
-                font-family: 'Geist', sans-serif !important;
-                font-weight: 600 !important;
-                text-transform: none !important;
-                letter-spacing: 0 !important;
-            }
-        }
-
-        /* Hero Copy */
-        #home.skiper-hero-stage .copy {
-            padding: 18px 20px 24px !important;
-            max-width: 780px !important;
-            position: relative;
-            z-index: 25 !important;
-        }
-
-        #home.skiper-hero-stage .eyebrow {
-            height: 32px;
-            padding: 0 14px 0 4px !important;
-            border: 1px solid rgba(255, 255, 255, 0.3) !important;
-            background: rgba(255, 255, 255, 0.07) !important;
-            backdrop-filter: blur(4px);
-            border-radius: 9999px !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 9px !important;
-            width: auto !important;
-            color: var(--fm-white) !important;
-            font-family: 'Geist', sans-serif !important;
-            font-size: 11px !important;
-            font-weight: 500 !important;
-            letter-spacing: 0.055em !important;
-            text-indent: 0 !important;
-            text-shadow: none !important;
-            margin-bottom: 18px !important;
-        }
-
-        #home.skiper-hero-stage .eyebrow .fm-badge-disc {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: var(--fm-white);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        #home.skiper-hero-stage .eyebrow .fm-badge-disc svg {
-            width: 12px;
-            height: 12px;
-            stroke: var(--fm-blue);
-            fill: none;
-            stroke-width: 2;
-        }
-
-        #home.skiper-hero-stage h1.title {
-            font-family: 'Newsreader', Georgia, serif !important;
-            font-weight: 300 !important;
-            font-size: clamp(2.65rem, 5.4vw, 4.35rem) !important;
-            line-height: 0.99 !important;
-            letter-spacing: -0.05em !important;
-            color: var(--fm-white) !important;
-            text-shadow: none !important;
-            text-transform: none !important;
-            margin: 0 auto 14px !important;
-            padding: 0 !important;
-        }
-
-        #home.skiper-hero-stage .rule {
-            display: none !important;
-        }
-
-        #home.skiper-hero-stage p.lede {
-            font-family: 'Geist', sans-serif !important;
-            font-weight: 400 !important;
-            font-size: clamp(0.95rem, 1.3vw, 1.08rem) !important;
-            line-height: 1.5 !important;
-            color: rgba(255, 255, 255, 0.88) !important;
-            text-shadow: none !important;
-            max-width: 560px !important;
-            margin: 0 auto 24px !important;
-        }
-
-        #home.skiper-hero-stage .cta {
-            display: flex !important;
-            flex-direction: row !important;
-            flex-wrap: wrap !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 16px !important;
-            max-width: 560px !important;
-        }
-
-        #home.skiper-hero-stage .hero-cta-btn {
-            height: 42px !important;
-            min-height: 42px !important;
-            width: auto !important;
-            padding: 0 22px !important;
-            border-radius: 0 !important;
-            background: var(--fm-ink) !important;
-            color: var(--fm-white) !important;
-            font-family: 'Geist', sans-serif !important;
-            font-size: 13.5px !important;
-            font-weight: 500 !important;
-            letter-spacing: -0.01em !important;
-            text-transform: none !important;
-            box-shadow: none !important;
-            animation: none !important;
-            border: 1px solid var(--fm-ink) !important;
-        }
-
-        #home.skiper-hero-stage .hero-cta-btn:hover {
-            background: #1D1D26 !important;
-            transform: translateY(-1px) !important;
-            box-shadow: 0 8px 20px rgba(11, 11, 15, 0.25) !important;
-        }
-
-        #home.skiper-hero-stage .hero-showroom-btn {
-            height: 42px !important;
-            min-height: 42px !important;
-            padding: 0 18px !important;
-            border-radius: 0 !important;
-            background: rgba(255, 255, 255, 0.1) !important;
-            color: var(--fm-white) !important;
-            border: 1px solid rgba(255, 255, 255, 0.34) !important;
-            font-family: 'Geist', sans-serif !important;
-            font-size: 13.5px !important;
-            font-weight: 500 !important;
-            letter-spacing: -0.01em !important;
-            text-transform: none !important;
-            box-shadow: none !important;
-        }
-
-        #home.skiper-hero-stage .hero-showroom-btn svg {
-            color: var(--fm-white) !important;
-        }
-
-        #home.skiper-hero-stage .hero-showroom-btn:hover {
-            background: rgba(255, 255, 255, 0.18) !important;
-            border-color: rgba(255, 255, 255, 0.6) !important;
-            color: var(--fm-white) !important;
-            transform: translateY(-1px) !important;
-            box-shadow: none !important;
-        }
-
-        /* ======================================================================
-           4. HERO DASHBOARD FRAME AROUND SKIPER SHOWCASE + GRASS HORIZON
-           ====================================================================== */
-        .fm-hero-stage-outer {
-            position: relative;
-            z-index: 16;
-            width: 100%;
-            max-width: 1040px;
-            margin: 8px auto 72px;
-            padding: 0 18px;
-            perspective: 1600px;
-            pointer-events: auto !important;
-        }
-
-        @media (max-width: 640px) {
-            .fm-hero-stage-outer {
-                padding: 0 12px;
-                margin: 6px auto 40px;
-            }
-        }
-
-        .fm-dashboard-panel {
-            width: 100%;
-            background: var(--fm-white);
-            color: var(--fm-ink);
-            display: flex;
-            border-radius: 0;
-            box-shadow: 0 24px 64px rgba(9, 25, 96, 0.45), 0 0 0 1px rgba(11, 11, 15, 0.06);
-            transform-style: preserve-3d;
-            will-change: transform;
-            overflow: hidden;
-            pointer-events: auto;
-        }
-
-        .fm-dash-sidebar {
-            width: 184px;
-            background: #FAFAFB;
-            border-right: 1px solid #E6E7EC;
-            padding: 14px 12px;
-            display: flex;
-            flex-direction: column;
-            flex-shrink: 0;
-            text-align: left;
-        }
-
-        @media (max-width: 900px) {
-            .fm-dash-sidebar {
-                display: none;
-            }
-        }
-
-        .fm-dash-sb-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 2px 4px 12px;
-        }
-
-        .fm-dash-sb-brand {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            color: var(--fm-ink);
-        }
-
-        .fm-dash-sb-logo {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: var(--fm-blue);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .fm-dash-sb-logo svg {
-            width: 11px;
-            height: 11px;
-            fill: var(--fm-white);
-        }
-
-        .fm-dash-search {
-            height: 28px;
-            background: var(--fm-white);
-            border: 1px solid #E4E4E7;
-            border-radius: 9999px;
-            padding: 0 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            color: var(--fm-muted);
-            font-size: 11px;
-            margin-bottom: 14px;
-        }
-
-        .fm-dash-search kbd {
-            font-family: inherit;
-            font-size: 9.5px;
-            background: #F4F4F5;
-            padding: 1px 5px;
-            border-radius: 9999px;
-            color: #52525B;
-        }
-
-        .fm-dash-sb-label {
-            font-size: 9.5px;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            color: #8E8E98;
-            padding: 0 8px;
-            margin-bottom: 6px;
-        }
-
-        .fm-dash-nav-list {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .fm-dash-nav-item {
-            height: 30px;
-            padding: 0 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 500;
-            color: #52525B;
-            transition: background 0.15s ease, color 0.15s ease;
-        }
-
-        .fm-dash-nav-item:hover {
-            background: #F2F3F6;
-            color: var(--fm-ink);
-        }
-
-        .fm-dash-nav-item.active {
-            background: #EBECEF;
-            color: var(--fm-ink);
-        }
-
-        .fm-dash-nav-item svg {
-            width: 13px;
-            height: 13px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 1.75;
-            flex-shrink: 0;
-        }
-
-        .fm-dash-main {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .fm-dash-topbar {
-            height: 46px;
-            background: var(--fm-white);
-            border-bottom: 1px solid #E6E7EC;
-            padding: 0 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .fm-dash-breadcrumbs {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: var(--fm-muted);
-            overflow: hidden;
-            white-space: nowrap;
-        }
-
-        .fm-dash-breadcrumbs strong {
-            color: var(--fm-ink);
-            font-weight: 600;
-        }
-
-        .fm-dash-top-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            shrink: 0;
-        }
-
-        .fm-save-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 11px;
-            font-weight: 500;
-            color: var(--fm-green);
-        }
-
-        @media (max-width: 560px) {
-            .fm-save-badge {
-                display: none;
-            }
-        }
-
-        .fm-btn-ai-insight {
-            height: 28px;
-            padding: 0 12px;
-            background: var(--fm-violet);
-            color: var(--fm-white);
-            border-radius: 9999px;
-            font-size: 11px;
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: filter 0.15s ease;
-            white-space: nowrap;
-        }
-
-        .fm-btn-ai-insight:hover {
-            filter: brightness(1.08);
-        }
-
-        .fm-dash-workarea {
-            position: relative;
-            background-color: #EFEFF1;
-            background-image: radial-gradient(#C8C9D0 1px, transparent 1px);
-            background-size: 19px 19px;
-            padding: 18px 16px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        #cards-container .card-motion {
-            border-radius: 0 !important;
-            background-color: #E2E4EC !important;
-            border: 1px solid rgba(11, 11, 15, 0.08);
-            box-shadow: 0 4px 14px rgba(11, 11, 15, 0.08);
-        }
-
-        #cards-container .card-motion.is-active {
-            border-color: var(--fm-blue);
-            box-shadow: 0 18px 36px -10px rgba(18, 49, 158, 0.28);
-        }
-
-        /* WebGL Grass Hills Layer */
-        .fm-grass-hills-wrap {
-            position: absolute;
-            left: -2.5%;
-            width: 105%;
-            aspect-ratio: 21 / 9;
-            bottom: -24px;
-            z-index: 6;
-            pointer-events: none;
-            will-change: transform;
-        }
-
-        @media (max-width: 768px) {
-            .fm-grass-hills-wrap {
-                bottom: -18px;
-            }
-        }
-
-        #grass-canvas {
-            width: 100% !important;
-            height: 100% !important;
-            max-width: none !important;
-            display: block;
-        }
-
-        .fm-grass-fallback {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, rgba(42, 138, 78, 0) 20%, #2D8A4E 55%, #1E6B3B 100%);
-        }
-
-        /* ======================================================================
-           5. SHARED FLOWMEAD SECTION PATTERNS (PILLS, NAVY CARDS, DOTTED CANVAS)
-           ====================================================================== */
-        .fm-uc-pill {
-            display: inline-flex !important;
-            align-items: center !important;
-            gap: 10px !important;
-            height: 36px !important;
-            padding: 0 16px 0 4px !important;
-            background: #F2F3F6 !important;
-            border: none !important;
-            border-radius: 9999px !important;
-            box-shadow: none !important;
-            color: var(--fm-ink) !important;
-            font-family: 'Geist', sans-serif !important;
-            font-size: 11px !important;
-            font-weight: 600 !important;
-            letter-spacing: 0.05em !important;
-            text-transform: uppercase !important;
-        }
-
-        .fm-uc-pill-disc {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--fm-ink);
-            color: var(--fm-white);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .fm-uc-pill-disc svg {
-            width: 14px;
-            height: 14px;
-            stroke: var(--fm-white);
-        }
-
-        .fm-uc-pill--navy {
-            background: rgba(255, 255, 255, 0.14) !important;
-            border: 1px solid rgba(255, 255, 255, 0.28) !important;
-            color: var(--fm-white) !important;
-        }
-
-        .fm-uc-pill--navy .fm-uc-pill-disc {
-            background: var(--fm-white);
-            color: var(--fm-blue);
-        }
-
-        .fm-uc-pill--navy .fm-uc-pill-disc svg {
-            stroke: var(--fm-blue);
-        }
-
-        .fm-navy-card {
-            position: relative;
-            background-color: var(--fm-navy) !important;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px) !important;
-            background-size: 38px 38px !important;
-            color: var(--fm-white) !important;
-            border: none !important;
-            border-radius: 0 !important;
-            overflow: hidden !important;
-            box-shadow: 0 20px 48px rgba(18, 49, 158, 0.22) !important;
-        }
-
-        .fm-card-decor {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .fm-card-grass-wrap {
-            position: absolute;
-            left: -20px;
-            right: -20px;
-            bottom: -14px;
-            height: 180px;
-            pointer-events: none;
-            z-index: 2;
-            opacity: 0.45;
-            -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 42%, #000 78%);
-            mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.8) 42%, #000 78%);
-        }
-
-        .fm-card-grass-wrap img {
-            width: 100% !important;
-            height: 100% !important;
-            max-width: none !important;
-            object-fit: cover;
-            object-position: center bottom;
-            display: block;
-        }
-
-        .fm-card-bottom-fade {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 64px;
-            background: linear-gradient(180deg, rgba(18, 49, 158, 0) 0%, rgba(18, 49, 158, 0.82) 100%);
-            pointer-events: none;
-            z-index: 3;
-        }
-
-        .fm-card {
-            background: var(--fm-white) !important;
-            color: var(--fm-ink) !important;
-            border: 1px solid var(--fm-border) !important;
-            border-radius: 0 !important;
-            box-shadow: 0 4px 20px rgba(11, 11, 15, 0.04) !important;
-            transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s ease, box-shadow 0.3s ease !important;
-        }
-
-        .fm-card:hover {
-            border-color: var(--fm-blue) !important;
-            box-shadow: 0 18px 40px -12px rgba(27, 72, 232, 0.16) !important;
-        }
-
-        .fm-btn-primary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 44px;
-            padding: 0 22px;
-            border-radius: 0 !important;
-            background: var(--fm-ink) !important;
-            color: var(--fm-white) !important;
-            font-family: 'Geist', sans-serif !important;
-            font-size: 13.5px !important;
-            font-weight: 500 !important;
-            letter-spacing: -0.01em !important;
-            text-transform: none !important;
-            border: 1px solid var(--fm-ink) !important;
-            box-shadow: none !important;
-            transition: background 0.2s ease, transform 0.2s ease !important;
-        }
-
-        .fm-btn-primary:hover {
-            background: var(--fm-blue) !important;
-            border-color: var(--fm-blue) !important;
-            transform: translateY(-1px);
-        }
-
-        .fm-btn-white {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            min-height: 44px;
-            padding: 0 22px;
-            border-radius: 0 !important;
-            background: var(--fm-white) !important;
-            color: var(--fm-ink) !important;
-            font-family: 'Geist', sans-serif !important;
-            font-size: 13.5px !important;
-            font-weight: 500 !important;
-            letter-spacing: -0.01em !important;
-            text-transform: none !important;
-            border: 1px solid var(--fm-white) !important;
-            box-shadow: none !important;
-            transition: background 0.2s ease, transform 0.2s ease !important;
-        }
-
-        .fm-btn-white:hover {
-            background: #F2F3F6 !important;
-            transform: translateY(-1px);
-        }
-
-        /* ======================================================================
-           6. SECTION-BY-SECTION FLOWMEAD THEME OVERRIDES
-           ====================================================================== */
-
-        /* Clean Section Separators & Surfaces */
-        #services-preview,
-        #what-we-do,
-        #manifesto,
-        #roadmap,
-        #packages-services,
-        #contact,
-        #about {
-            background-image: none !important;
-            border-bottom: 1px solid #E6E7EC !important;
-            color: var(--fm-ink) !important;
-        }
-
-        #services-preview,
-        #what-we-do,
-        #contact {
-            background-color: var(--fm-white) !important;
-        }
-
-        #manifesto,
-        #packages-services,
-        #about {
-            background-color: var(--fm-surface) !important;
-        }
-
-        #roadmap {
-            background-color: var(--fm-white) !important;
-        }
-
-        /* Section 2: #services-preview */
-        #services-preview .service-depth-card {
-            border-radius: 0 !important;
-            border: 1px solid var(--fm-border) !important;
-            background: var(--fm-white) !important;
-            box-shadow: 0 4px 20px rgba(11, 11, 15, 0.04) !important;
-        }
-
-        #services-preview .service-depth-card::before {
-            background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(27, 72, 232, 0.09), transparent 60%) !important;
-        }
-
-        #services-preview .service-depth-card::after {
-            background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.6) 48%, rgba(27, 72, 232, 0.08) 55%, transparent 72%) !important;
-        }
-
-        #services-preview .service-depth-card:hover {
-            border-color: var(--fm-blue) !important;
-            box-shadow: 0 22px 44px -14px rgba(18, 49, 158, 0.16) !important;
-        }
-
-        #services-preview .service-depth-icon {
-            border-radius: 50% !important;
-            background: #EEF2FF !important;
-            color: var(--fm-blue) !important;
-            border: 1px solid rgba(27, 72, 232, 0.2) !important;
-            box-shadow: none !important;
-        }
-
-        #services-preview .service-depth-card:hover .service-depth-icon {
-            background: var(--fm-blue) !important;
-            color: var(--fm-white) !important;
-            box-shadow: 0 10px 24px -6px rgba(27, 72, 232, 0.45) !important;
-        }
-
-        #services-preview .service-depth-card h3 {
-            font-family: 'Geist', sans-serif !important;
-            font-weight: 500 !important;
-            text-transform: none !important;
-            letter-spacing: -0.025em !important;
-            color: var(--fm-ink) !important;
-        }
-
-        /* Section 4: #trust-logos (Flowmead Royal Blue / Navy Band) */
-        #trust-logos {
-            background: linear-gradient(180deg, #1B48E8 0%, #12319E 100%) !important;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px), linear-gradient(180deg, #1B48E8 0%, #12319E 100%) !important;
-            background-size: 38px 38px, 100% 100% !important;
-            color: var(--fm-white) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
-        }
-
-        #trust-logos h3 {
-            color: var(--fm-white) !important;
-        }
-
-        /* Section 5: #manifesto */
-        #manifesto h2 {
-            color: var(--fm-ink) !important;
-            font-weight: 300 !important;
-            letter-spacing: -0.045em !important;
-        }
-
-        /* Section 6: #roadmap (Flowmead Dotted Workflow Canvas + Step Nodes) */
-        .fm-roadmap-canvas {
-            background-color: var(--fm-canvas);
-            background-image: radial-gradient(#C8C9D0 1px, transparent 1px);
-            background-size: 19px 19px;
-            border: 1px solid #DFDFE6;
-            padding: 28px;
-        }
-
-        @media (max-width: 640px) {
-            .fm-roadmap-canvas {
-                padding: 16px;
-            }
-        }
-
-        .fm-step-node {
-            background: var(--fm-white) !important;
-            border: 1px solid var(--fm-border) !important;
-            border-radius: 0 !important;
-            box-shadow: 0 6px 20px rgba(11, 11, 15, 0.05) !important;
-            transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease !important;
-            overflow: hidden;
-        }
-
-        .fm-step-node:hover {
-            transform: translateY(-3px) !important;
-            border-color: var(--fm-blue) !important;
-            box-shadow: 0 16px 32px rgba(18, 49, 158, 0.12) !important;
-        }
-
-        .fm-step-header {
-            padding: 9px 16px;
-            font-size: 10.5px;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            border-bottom: 1px solid #F0F1F5;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .fm-step-header--lilac {
-            background: #F3EEFF;
-            color: #6D28D9;
-        }
-
-        .fm-step-header--orange {
-            background: #FFF1E6;
-            color: #C25E14;
-        }
-
-        .fm-step-header--neutral {
-            background: #F8F8FA;
-            color: #3F3F46;
-        }
-
-        .fm-step-header--cobalt {
-            background: #EEF2FF;
-            color: #1B48E8;
-        }
-
-        .fm-step-header--green {
-            background: #DCFCE7;
-            color: #15803D;
-        }
-
-        /* Section 7: #packages-services */
-        .apple-package-card {
-            font-family: 'Geist', sans-serif !important;
-            border-radius: 0 !important;
-            background: var(--fm-white) !important;
-            border: 1px solid var(--fm-border) !important;
-            box-shadow: 0 4px 18px rgba(11, 11, 15, 0.04) !important;
-        }
-
-        .apple-package-card::before {
-            background: conic-gradient(from var(--forge-corner-angle, 0deg),
-                    #E2E3E9 0deg,
-                    #E2E3E9 32deg,
-                    #1B48E8 54deg,
-                    #8B5CF6 74deg,
-                    #E2E3E9 98deg,
-                    #E2E3E9 212deg,
-                    #1B48E8 234deg,
-                    #8B5CF6 254deg,
-                    #E2E3E9 278deg,
-                    #E2E3E9 360deg) !important;
-        }
-
-        .apple-package-card::after {
-            background:
-                radial-gradient(120px circle at 0% 0%, rgba(27, 72, 232, 0.08), transparent 70%),
-                radial-gradient(120px circle at 100% 100%, rgba(139, 92, 246, 0.08), transparent 70%) !important;
-        }
-
-        .apple-package-card:hover {
-            background: #FFFFFF !important;
-            box-shadow: 0 20px 40px -14px rgba(18, 49, 158, 0.18) !important;
-        }
-
-        .apple-package-card .apple-title {
-            font-family: 'Geist', sans-serif !important;
-            font-weight: 600 !important;
-            color: var(--fm-ink) !important;
-        }
-
-        .apple-package-card .apple-price {
-            color: var(--fm-ink) !important;
-        }
-
-        .apple-package-card .apple-action-dot {
-            border-radius: 50% !important;
-            background: #F2F3F6 !important;
-            color: var(--fm-ink) !important;
-        }
-
-        .apple-package-card:hover .apple-action-dot {
-            background: var(--fm-blue) !important;
-            border-color: var(--fm-blue) !important;
-            color: var(--fm-white) !important;
-        }
-
-        #website-dev-package-card.fm-navy-card::before,
-        #website-dev-package-card.fm-navy-card::after {
-            display: none !important;
-        }
-
-        #website-dev-package-card.fm-navy-card .apple-eyebrow,
-        #website-dev-package-card.fm-navy-card .apple-muted {
-            color: rgba(255, 255, 255, 0.72) !important;
-        }
-
-        #website-dev-package-card.fm-navy-card .apple-title,
-        #website-dev-package-card.fm-navy-card .apple-price {
-            color: var(--fm-white) !important;
-        }
-
-        #website-dev-package-card.fm-navy-card .apple-body {
-            color: rgba(255, 255, 255, 0.84) !important;
-        }
-
-        #website-dev-package-card.fm-navy-card .apple-card-trigger {
-            color: var(--fm-white) !important;
-        }
-
-        #website-dev-package-card.fm-navy-card .apple-action-dot {
-            background: var(--fm-white) !important;
-            color: var(--fm-blue) !important;
-            border-color: var(--fm-white) !important;
-        }
-
-        /* ======================================================================
-           7. FOOTER (FLOWMEAD ARCHITECTURAL LIGHT + VIDEO)
-           ====================================================================== */
-        footer.site-footer {
-            --ink: #0B0B0F;
-            --ink-soft: #52525B;
-            --cream: #FAFAFB;
-            --cream-card: #FFFFFF;
-            --btn-hover: #1B48E8;
-            background-color: #FAFAFB !important;
-            color: #0B0B0F !important;
-            font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif !important;
-            border-top: 1px solid #E6E7EC !important;
-        }
-
-        footer.site-footer::before {
-            background: linear-gradient(180deg, rgba(250, 250, 251, 0.98) 0%, rgba(250, 250, 251, 0.94) 55%, rgba(242, 243, 246, 0.72) 84%, rgba(242, 243, 246, 0.35) 100%) !important;
-        }
-
-        .site-footer .brand-name {
-            font-family: 'Newsreader', Georgia, serif !important;
-            font-weight: 400 !important;
-            letter-spacing: -0.03em !important;
-            color: #0B0B0F !important;
-        }
-
-        .site-footer .brand-mark svg polygon,
-        .site-footer .brand-mark svg circle {
-            stroke: #1B48E8 !important;
-        }
-
-        .site-footer .brand-mark svg circle {
-            fill: #1B48E8 !important;
-        }
-
-        .site-footer .subscribe {
-            border: 1px solid #D4D4D8 !important;
-            border-radius: 0 !important;
-            background: #FFFFFF !important;
-            box-shadow: 0 2px 10px rgba(11, 11, 15, 0.04) !important;
-        }
-
-        .site-footer .subscribe:focus-within {
-            border-color: #1B48E8 !important;
-            box-shadow: 0 0 0 3px rgba(27, 72, 232, 0.14) !important;
-        }
-
-        .site-footer .subscribe button {
-            background: #0B0B0F !important;
-            border-radius: 0 !important;
-        }
-
-        .site-footer .subscribe button:hover {
-            background: #1B48E8 !important;
-        }
-
-        .site-footer .footer-bottom {
-            border-top: 1px solid #E6E7EC !important;
-        }
-
-        /* ======================================================================
-           8. MODALS (ENQUIRY, SUCCESS, BLOG, PACKAGE DETAILS)
-           ====================================================================== */
-        #enquiryContent,
-        #successContent,
-        #packageDetailContent {
-            border-radius: 0 !important;
-            border: 1px solid #D4D4D8 !important;
-            background: var(--fm-white) !important;
-            box-shadow: 0 24px 64px rgba(11, 11, 15, 0.24) !important;
-        }
-
-        #enquiryContent>div:first-child {
-            background: linear-gradient(135deg, #1B48E8 0%, #12319E 100%) !important;
-            border-radius: 0 !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-        }
-
-        #enquiryContent>div:first-child h3 {
-            font-family: 'Newsreader', Georgia, serif !important;
-            font-weight: 300 !important;
-            text-transform: none !important;
-            letter-spacing: -0.03em !important;
-        }
-
-        #enquiryForm .relative.rounded-2xl {
-            border-radius: 0 !important;
-            border: 1px solid #D4D4D8 !important;
-            background: #FAFAFB !important;
-            box-shadow: none !important;
-        }
-
-        #enquiryForm .relative.rounded-2xl:has(input:focus),
-        #enquiryForm .relative.rounded-2xl:has(select:focus),
-        #enquiryForm .relative.rounded-2xl:has(textarea:focus) {
-            border-color: var(--fm-blue) !important;
-            background: #FFFFFF !important;
-            box-shadow: 0 0 0 3px rgba(27, 72, 232, 0.14) !important;
-        }
-
-        #enquiryForm button[type="submit"],
-        #successContent button {
-            border-radius: 0 !important;
-            background: var(--fm-ink) !important;
-            border: 1px solid var(--fm-ink) !important;
-            letter-spacing: 0.02em !important;
-            font-family: 'Geist', sans-serif !important;
-            font-weight: 500 !important;
-            text-transform: none !important;
-            box-shadow: none !important;
-        }
-
-        #enquiryForm button[type="submit"]:hover,
-        #successContent button:hover {
-            background: var(--fm-blue) !important;
-            border-color: var(--fm-blue) !important;
-        }
-
-        #successContent {
-            background: var(--fm-white) !important;
-        }
-
-        #successContent>div:first-child {
-            background: #EEF2FF !important;
-            border-color: rgba(27, 72, 232, 0.25) !important;
-            color: var(--fm-blue) !important;
-        }
-
-        #successContent>div:first-child svg {
-            color: var(--fm-blue) !important;
-        }
-
-        /* Blog Modal */
-        #blogContent {
-            background: #FAFAFB !important;
-            color: var(--fm-ink) !important;
-            border-radius: 0 !important;
-            border: 1px solid #D4D4D8 !important;
-        }
-
-        #blogContent>div:first-child {
-            background: var(--fm-white) !important;
-            border-bottom: 1px solid #E6E7EC !important;
-        }
-
-        #blogContent>div:first-child .bg-\[\#c96442\] {
-            background-color: var(--fm-blue) !important;
-        }
-
-        #blogScrollArea {
-            background: #FAFAFB !important;
-        }
-
-        #blogScrollArea .claude-search-bar {
-            border-radius: 9999px !important;
-            border: 1px solid #D4D4D8 !important;
-        }
-
-        #blogScrollArea .claude-search-bar:focus-within {
-            border-color: var(--fm-blue) !important;
-            box-shadow: 0 0 0 3px rgba(27, 72, 232, 0.12) !important;
-        }
-
-        #blogScrollArea .claude-search-bar svg {
-            color: var(--fm-blue) !important;
-        }
-
-        #blogScrollArea .claude-chip {
-            background: #F2F3F6 !important;
-            border-color: #E2E3E9 !important;
-            color: #3F3F46 !important;
-        }
-
-        #blogScrollArea .claude-chip.active {
-            background: var(--fm-blue) !important;
-            border-color: var(--fm-blue) !important;
-            color: var(--fm-white) !important;
-        }
-
-        #blogScrollArea .claude-card,
-        #blogReaderView {
-            border-radius: 0 !important;
-            border: 1px solid #E2E3E9 !important;
-            background: var(--fm-white) !important;
-        }
-
-        #blogScrollArea .claude-card:hover {
-            border-color: var(--fm-blue) !important;
-        }
-
-        #blogScrollArea .claude-card:hover h3,
-        #blogScrollArea .text-\[\#c96442\] {
-            color: var(--fm-blue) !important;
-        }
-
-        /* Package Detail Modal */
-        .web-tier-card {
-            border-radius: 0 !important;
-            background: #FAFAFB !important;
-            border: 1px solid #E2E3E9 !important;
-        }
-
-        .web-tier-card.is-selected {
-            background: #FFFFFF !important;
-            border-color: var(--fm-blue) !important;
-            box-shadow: 0 8px 24px -8px rgba(27, 72, 232, 0.2) !important;
-        }
-
-        .web-tier-tab.is-active {
-            background: var(--fm-blue) !important;
-            border-color: var(--fm-blue) !important;
-        }
-
-        #packageDetailModal button[onclick^="requestPackageFromModal"] {
-            border-radius: 0 !important;
-            background: var(--fm-ink) !important;
-            color: var(--fm-white) !important;
-            font-weight: 500 !important;
-        }
-
-        #packageDetailModal button[onclick^="requestPackageFromModal"]:hover {
-            background: var(--fm-blue) !important;
-        }
-
-        #pkgDetail-website-dev .bg-\[\#f5f5f7\] {
-            border-radius: 0 !important;
-            background: #FAFAFB !important;
-            border: 1px solid #E2E3E9 !important;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .fm-dashboard-panel,
-            .fm-grass-hills-wrap,
-            .fm-card-grass-wrap {
-                transform: none !important;
-            }
-        }
-    </style>
 </head>
 
 <body
@@ -10720,9 +9479,42 @@
                     <div class="navrow" id="siteNavRow" data-open="false">
                         <a class="logo" href="#home" aria-label="Forge Softwares Home">
                             <span class="fm-brand-disc circle" aria-hidden="true">
-                                <svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 2.5C7.8 6.4 5.5 10.6 5.5 14.5C5.5 17.6 7.8 20 11 20.4V12.2L8.2 15L6.8 13.6L12 8.4L17.2 13.6L15.8 15L13 12.2V20.4C16.2 20 18.5 17.6 18.5 14.5C18.5 10.6 16.2 6.4 12 2.5Z" />
+                                <svg viewBox="0 0 100 100" aria-hidden="true">
+                                    <defs>
+                                        <mask id="forgeHeaderMask">
+                                            <rect width="100" height="100" fill="black" />
+                                            <circle cx="50" cy="50" r="27" fill="white" />
+                                            <g fill="white" stroke="black" stroke-width="3" stroke-linejoin="round">
+                                                <path
+                                                    d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z" />
+                                                <path
+                                                    d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                    transform="rotate(45 50 50)" />
+                                                <path
+                                                    d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                    transform="rotate(90 50 50)" />
+                                                <path
+                                                    d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                    transform="rotate(135 50 50)" />
+                                                <path
+                                                    d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                    transform="rotate(180 50 50)" />
+                                                <path
+                                                    d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                    transform="rotate(225 50 50)" />
+                                                <path
+                                                    d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                    transform="rotate(270 50 50)" />
+                                                <path
+                                                    d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                                    transform="rotate(315 50 50)" />
+                                            </g>
+                                            <path
+                                                d="M50 35.5 Q53 40.5 59 38.5 Q57.5 44 64.5 50 Q58 53.5 59 61.5 Q53 59 50 64.5 Q47 59 41 61.5 Q42.5 56 35.5 50 Q42 46.5 41 38.5 Q47 40.5 50 35.5 Z"
+                                                fill="black" />
+                                        </mask>
+                                    </defs>
+                                    <rect width="100" height="100" fill="currentColor" mask="url(#forgeHeaderMask)" />
                                 </svg>
                             </span>
                             <span>forge<i>softwares</i></span>
@@ -13692,9 +12484,16 @@
                                 class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
                                 <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round" <span
-                                        class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                        Lean assets and speed tuning for smooth browsing across connections.
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                        aria-hidden="true">
+                                        <use href="#li-check" />
+                                    </svg>
+                                    <span>UGC-Style Promotional Videos</span>
+                                </span>
+                                <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                    Includes 5 engaging promotional videos showcasing your gym, facilities, training
+                                    environment and services. Additional videos are available for separate purchase.
                                 </span>
                             </li>
                             <li
@@ -13706,27 +12505,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Free Domain (1st Year)</span>
+                                    <span>Promotional Graphic Design</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Standard domain registration included for Year 1, subject to availability;
-                                    renewal is client&apos;s responsibility.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>5 FREE Custom Promo Posters</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Manually designed custom posters by Forge Softwares (zero AI-generated artwork);
-                                    extra posters quoted separately.
+                                    Includes gym marketing graphics for membership offers, promotions, announcements
+                                    and social media. Additional design work can be purchased separately.
                                 </span>
                             </li>
                             <li
@@ -13741,7 +12524,7 @@
                                     <span>30-Day Technical Support</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Post-delivery technical assistance for 30 days.
+                                    Receive technical assistance and support for 30 days after delivery.
                                 </span>
                             </li>
                         </ul>
@@ -13750,29 +12533,29 @@
                     <div
                         class="mt-6 pt-5 border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <p class="text-xs font-medium text-[#6e6e73]">
-                            One-time payment &middot; Hosting, paid third-party tools &amp; extra scope separate if
-                            not included.
+                            One-time payment &middot; 30 days of technical support &middot; Additional services
+                            available separately at an additional cost.
                         </p>
-                        <button type="button" onclick="requestPackageFromModal('Pro Website')"
-                            class="inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[#09090b] text-white text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap">
-                            Choose This Package
+                        <button type="button" onclick="requestPackageFromModal('Forge Gym Automation System')"
+                            class="fm-modal-cta inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[#09090b] text-white text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap">
+                            Get Started / Request This Package
                         </button>
                     </div>
                 </div>
 
-                <!-- Detail Panel 7: Premium Website -->
-                <div id="pkgDetail-web-premium" class="hidden" style="font-family: var(--apple-font);">
+                <!-- Detail Panel 4: Forge Dental Clinic Digital System -->
+                <div id="pkgDetail-dental" class="hidden" style="font-family: var(--apple-font);">
                     <div class="pb-5 pr-10 border-b border-black/10">
                         <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
-                            Website Development &middot; Animated &amp; Motion-Based Plan
+                            Package Details
                         </p>
                         <div class="mt-2 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
                             <h3 class="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-[#1d1d1f]">
-                                Premium Website
+                                Forge Dental Clinic Digital System
                             </h3>
                             <div class="shrink-0 sm:text-right">
-                                <span id="pkgModalPrice-web-premium" data-price-in="₹35,000" data-price-us="$1,500"
-                                    class="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-[#000000]">₹35,000</span>
+                                <span id="pkgModalPrice-dental" data-price-in="₹42,500" data-price-us="$499"
+                                    class="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-[#000000]">₹42,500</span>
                                 <p data-currency-in="INR · One-time payment" data-currency-us="USD · One-time payment"
                                     class="text-xs font-medium text-[#6e6e73] mt-0.5 whitespace-nowrap">
                                     INR · One-time payment
@@ -13780,14 +12563,15 @@
                             </div>
                         </div>
                         <p class="mt-3 text-[13.5px] text-[#424245] leading-relaxed">
-                            Our flagship animated and motion-based website package for brands that demand fluid
-                            choreography, visual depth and standout engineering.
+                            An all-in-one digital solution for dental clinics featuring a professional dental clinic
+                            website, dental services showcase, dentist profiles, appointment booking system, WhatsApp
+                            integration, patient enquiry system, clinic gallery and Google Maps integration.
                         </p>
                     </div>
 
                     <div class="mt-5">
                         <h4 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6e6e73] mb-3">
-                            What's Included (17 Inclusions)
+                            What's Included
                         </h4>
                         <ul class="divide-y divide-black/[0.06] text-[13px]">
                             <li
@@ -13799,10 +12583,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Custom Animated Website</span>
+                                    <span>Professional Dental Clinic Website</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Fully custom animated and motion-based web experience tailored to your brand.
+                                    A clean, trustworthy responsive website presenting your clinic, treatments, hygiene
+                                    standards and contact details.
                                 </span>
                             </li>
                             <li
@@ -13814,10 +12599,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Smooth Motion Flow</span>
+                                    <span>Dental Services Showcase</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Cohesive scroll choreography and visual continuity across sections.
+                                    Clear, reassuring overview of treatments such as scaling, root canal, implants,
+                                    aligners and cosmetic dentistry.
                                 </span>
                             </li>
                             <li
@@ -13829,10 +12615,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Interactive Micro-Interactions</span>
+                                    <span>Dentist Profiles</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Responsive hover states, transitions and purposeful tactile interactions.
+                                    Dedicated doctor profiles highlighting qualifications, specialisations and
+                                    patient-care experience.
                                 </span>
                             </li>
                             <li
@@ -13844,10 +12631,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Custom UI/UX Architecture</span>
+                                    <span>Appointment Booking System</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Bespoke modern interface layout engineered for clarity and visual prestige.
+                                    Allow patients to request preferred clinic visit dates and treatments online in
+                                    seconds.
                                 </span>
                             </li>
                             <li
@@ -13859,10 +12647,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Multi-Page / Modular Layout</span>
+                                    <span>Patient Enquiry System</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Modular multi-page structure built to showcase complex offerings cleanly.
+                                    Collect consultation questions and patient contact information directly into your
+                                    clinic workflow.
                                 </span>
                             </li>
                             <li
@@ -13874,10 +12663,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Visual Depth &amp; Animated Layers</span>
+                                    <span>WhatsApp Integration</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Multi-layer depth cards and interactive showcase components.
+                                    Let patients message your reception desk directly on WhatsApp for quick scheduling
+                                    and guidance.
                                 </span>
                             </li>
                             <li
@@ -13889,10 +12679,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Mobile &amp; Desktop Motion Fit</span>
+                                    <span>Clinic Gallery</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Motion choreography tuned for both high-refresh desktops and mobile devices.
+                                    Display treatment rooms, clinic interiors, equipment and patient-comfort atmosphere
+                                    with clean visuals.
                                 </span>
                             </li>
                             <li
@@ -13904,10 +12695,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>High-Conversion CTA Flow</span>
+                                    <span>Google Maps Integration</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Clear enquiry pathways encouraging visitors to request quotes and calls.
+                                    Embedded location pin and interactive directions so new patients can reach your
+                                    clinic easily.
                                 </span>
                             </li>
                             <li
@@ -13919,118 +12711,11 @@
                                         aria-hidden="true">
                                         <use href="#li-check" />
                                     </svg>
-                                    <span>Forms &amp; Priority WhatsApp</span>
+                                    <span>Basic SEO Setup</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Integrated contact forms paired with direct WhatsApp priority buttons.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Social Media Integration</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Clean linking across all active social channels.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Full Rich Media Integration</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Integrated photography, product visuals, video embeds and motion layers.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>On-Page SEO Setup</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Clean metadata, semantic hierarchy and structured markup (no guaranteed
-                                    rankings).
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Advanced Performance Tuning</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    GPU-composited animations and optimised loading for smooth framerates.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Cross-Device Pre-Launch QA</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Comprehensive layout, interaction and motion verification before go-live.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>Free Domain (1st Year)</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Standard domain registration included for Year 1, subject to availability;
-                                    renewal is client&apos;s responsibility.
-                                </span>
-                            </li>
-                            <li
-                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
-                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                        stroke-linecap="round" stroke-linejoin="round"
-                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
-                                        aria-hidden="true">
-                                        <use href="#li-check" />
-                                    </svg>
-                                    <span>5 FREE Custom Promo Posters</span>
-                                </span>
-                                <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Manually designed custom posters by Forge Softwares (zero AI-generated artwork);
-                                    extra posters quoted separately.
+                                    Foundational local search engine optimisation so patients looking for dental care
+                                    find you online.
                                 </span>
                             </li>
                             <li
@@ -14045,7 +12730,7 @@
                                     <span>30-Day Technical Support</span>
                                 </span>
                                 <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
-                                    Dedicated post-launch technical assistance for 30 days.
+                                    Receive technical assistance and support for 30 days after delivery.
                                 </span>
                             </li>
                         </ul>
@@ -14054,35 +12739,961 @@
                     <div
                         class="mt-6 pt-5 border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                         <p class="text-xs font-medium text-[#6e6e73]">
-                            One-time payment &middot; Hosting, paid third-party tools &amp; extra scope separate if
-                            not included.
+                            One-time payment &middot; 30 days of technical support &middot; No monthly subscription for
+                            the listed package.
                         </p>
-                        <button type="button" onclick="requestPackageFromModal('Premium Website')"
-                            class="inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[#09090b] text-white text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap">
-                            Get Started
+                        <button type="button" onclick="requestPackageFromModal('Forge Dental Clinic Digital System')"
+                            class="fm-modal-cta inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[#09090b] text-white text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap">
+                            Get Started / Request This Package
                         </button>
                     </div>
                 </div>
 
-                <!-- Shared Promotional Posters & Terms Footer inside #pkgDetail-website-dev -->
-                <div
-                    class="mt-5 pt-4 border-t border-black/10 bg-[#f5f5f7] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="space-y-1 text-[11.5px] text-[#424245]">
-                        <p><strong class="text-[#1d1d1f]">5 FREE Custom Posters:</strong> Manually created by Forge
-                            Softwares (no AI-generated artwork); additional posters quoted separately.</p>
-                        <p><strong class="text-[#1d1d1f]">Payment &amp; Terms:</strong> One-time fee, no
-                            subscription.
-                            1st-year standard domain included (subject to availability; renewal is client&apos;s
-                            responsibility). Hosting &amp; extra scope billed separately if not included.</p>
+                <!-- Detail Panel 5: Website Development Suite (3 Tiers Inside: Basic, Pro, Premium) -->
+                <div id="pkgDetail-website-dev" class="hidden" style="font-family: var(--apple-font);">
+                    <div class="pb-5 pr-10 border-b border-black/10">
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
+                            Website Services &middot; 3 Plans Inside
+                        </p>
+                        <div class="mt-2 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+                            <h3 class="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-[#1d1d1f]">
+                                Forge Website Development
+                            </h3>
+                            <div class="shrink-0 sm:text-right">
+                                <span id="pkgModalPrice-web-range" data-price-in="₹5,000 – ₹35,000"
+                                    data-price-us="$299 – $1,500"
+                                    class="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-[#000000]">₹5,000
+                                    – ₹35,000</span>
+                                <p data-currency-in="INR · 3 one-time payment plans"
+                                    data-currency-us="USD · 3 one-time payment plans"
+                                    class="text-xs font-medium text-[#6e6e73] mt-0.5 whitespace-nowrap">
+                                    INR · 3 one-time payment plans
+                                </p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-[13.5px] text-[#424245] leading-relaxed">
+                            Select a website plan below to compare features and choose what fits your business best.
+                            Every plan includes 1st-year standard domain registration, 5 FREE custom promo posters
+                            (manually created, zero AI artwork) and 30-day technical support.
+                        </p>
                     </div>
-                    <button type="button" onclick="requestPackageFromModal('Website Development Consultation')"
-                        class="inline-flex items-center justify-center py-2 px-5 rounded-full bg-[#09090b] text-white text-xs font-semibold hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap shrink-0">
-                        Discuss Your Project
-                    </button>
+
+                    <!-- 3-Tier Overview Grid -->
+                    <div class="mt-5 web-tier-grid">
+                        <!-- Basic Tier Overview Card -->
+                        <div id="webTierCard-basic" class="web-tier-card is-selected">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span
+                                        class="text-[10.5px] font-semibold uppercase tracking-wider text-[#6e6e73]">Starter</span>
+                                    <span class="text-[10.5px] font-medium text-[#6e6e73]">11 Inclusions</span>
+                                </div>
+                                <h4 class="font-semibold text-base text-[#1d1d1f]">Basic Website</h4>
+                                <p class="mt-1.5 flex items-baseline gap-1.5">
+                                    <span id="pkgCardPrice-web-basic" data-price-in="₹5,000" data-price-us="$299"
+                                        class="text-xl font-semibold tabular-nums text-[#000000]">₹5,000</span>
+                                    <span data-price-in="INR" data-price-us="USD"
+                                        class="text-[11px] text-[#6e6e73]">INR</span>
+                                </p>
+                                <p class="mt-2 text-xs text-[#424245] leading-snug">
+                                    Fast, structured single-page presence for individuals, startups &amp; local
+                                    businesses.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-black/10 flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="requestPackageFromModal('Basic Website')"
+                                    class="fm-tier-primary flex-1 inline-flex items-center justify-center py-2 px-3 bg-[#09090b] text-white text-xs font-medium hover:bg-[#1B48E8] transition-colors cursor-pointer">
+                                    Get Started
+                                </button>
+                                <button type="button" onclick="selectWebsitePlanTab('basic')"
+                                    class="fm-tier-secondary inline-flex items-center justify-center py-2 px-3 border border-black/15 bg-white text-[#1d1d1f] text-xs font-medium hover:border-[#1B48E8] cursor-pointer">
+                                    View list
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pro Tier Overview Card -->
+                        <div id="webTierCard-pro" class="web-tier-card">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span
+                                        class="text-[10.5px] font-semibold uppercase tracking-wider text-[#1B48E8]">Most
+                                        Popular</span>
+                                    <span class="text-[10.5px] font-medium text-[#6e6e73]">14 Inclusions</span>
+                                </div>
+                                <h4 class="font-semibold text-base text-[#1d1d1f]">Pro Website</h4>
+                                <p class="mt-1.5 flex items-baseline gap-1.5">
+                                    <span id="pkgCardPrice-web-pro" data-price-in="₹15,000" data-price-us="$599"
+                                        class="text-xl font-semibold tabular-nums text-[#000000]">₹15,000</span>
+                                    <span data-price-in="INR" data-price-us="USD"
+                                        class="text-[11px] text-[#6e6e73]">INR</span>
+                                </p>
+                                <p class="mt-2 text-xs text-[#424245] leading-snug">
+                                    Multi-page custom architecture with dedicated service pages, rich media &amp;
+                                    on-page SEO.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-black/10 flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="requestPackageFromModal('Pro Website')"
+                                    class="fm-tier-primary flex-1 inline-flex items-center justify-center py-2 px-3 bg-[#09090b] text-white text-xs font-medium hover:bg-[#1B48E8] transition-colors cursor-pointer">
+                                    Get Started
+                                </button>
+                                <button type="button" onclick="selectWebsitePlanTab('pro')"
+                                    class="fm-tier-secondary inline-flex items-center justify-center py-2 px-3 border border-black/15 bg-white text-[#1d1d1f] text-xs font-medium hover:border-[#1B48E8] cursor-pointer">
+                                    View list
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Premium Tier Overview Card -->
+                        <div id="webTierCard-premium" class="web-tier-card">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span
+                                        class="text-[10.5px] font-semibold uppercase tracking-wider text-[#6D28D9]">Motion
+                                        Flagship</span>
+                                    <span class="text-[10.5px] font-medium text-[#6e6e73]">17 Inclusions</span>
+                                </div>
+                                <h4 class="font-semibold text-base text-[#1d1d1f]">Premium Website</h4>
+                                <p class="mt-1.5 flex items-baseline gap-1.5">
+                                    <span id="pkgCardPrice-web-premium" data-price-in="₹35,000" data-price-us="$1,500"
+                                        class="text-xl font-semibold tabular-nums text-[#000000]">₹35,000</span>
+                                    <span data-price-in="INR" data-price-us="USD"
+                                        class="text-[11px] text-[#6e6e73]">INR</span>
+                                </p>
+                                <p class="mt-2 text-xs text-[#424245] leading-snug">
+                                    Animated choreography, smooth micro-interactions, depth layers &amp; priority
+                                    engineering.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-black/10 flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="requestPackageFromModal('Premium Website')"
+                                    class="fm-tier-primary flex-1 inline-flex items-center justify-center py-2 px-3 bg-[#09090b] text-white text-xs font-medium hover:bg-[#1B48E8] transition-colors cursor-pointer">
+                                    Get Started
+                                </button>
+                                <button type="button" onclick="selectWebsitePlanTab('premium')"
+                                    class="fm-tier-secondary inline-flex items-center justify-center py-2 px-3 border border-black/15 bg-white text-[#1d1d1f] text-xs font-medium hover:border-[#1B48E8] cursor-pointer">
+                                    View list
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Plan Inclusions Switcher -->
+                    <div class="mt-5 flex flex-wrap items-center gap-2 border-b border-black/10 pb-3" role="tablist"
+                        aria-label="Website package plans">
+                        <button type="button" id="webTierTab-basic" role="tab" onclick="selectWebsitePlanTab('basic')"
+                            class="web-tier-tab is-active">
+                            Basic Website
+                        </button>
+                        <button type="button" id="webTierTab-pro" role="tab" onclick="selectWebsitePlanTab('pro')"
+                            class="web-tier-tab">
+                            Pro Website
+                        </button>
+                        <button type="button" id="webTierTab-premium" role="tab"
+                            onclick="selectWebsitePlanTab('premium')" class="web-tier-tab">
+                            Premium Website
+                        </button>
+                    </div>
+
+                    <!-- Sub-Panel: Basic Website -->
+                    <div id="pkgDetail-web-basic" class="pt-4" style="font-family: var(--apple-font);">
+                        <div
+                            class="pb-4 border-b border-black/10 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+                            <div>
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
+                                    Website Development &middot; Single-Page Plan
+                                </p>
+                                <h3
+                                    class="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-[#1d1d1f] mt-1">
+                                    Basic Website
+                                </h3>
+                            </div>
+                            <div class="shrink-0 sm:text-right">
+                                <span id="pkgModalPrice-web-basic" data-price-in="₹5,000" data-price-us="$299"
+                                    class="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-[#000000]">₹5,000</span>
+                                <p data-currency-in="INR · One-time payment" data-currency-us="USD · One-time payment"
+                                    class="text-xs font-medium text-[#6e6e73] mt-0.5 whitespace-nowrap">
+                                    INR · One-time payment
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-5">
+                            <h4 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6e6e73] mb-3">
+                                What's Included (11 Inclusions)
+                            </h4>
+                            <ul class="divide-y divide-black/[0.06] text-[13px]">
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Single-Page Professional Website</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Clean, well-structured single-page layout designed for individuals, startups and
+                                        small businesses.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Custom Website Structure</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Custom section flow tailored to your business goals and brand identity.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Core Business Sections</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Home, About, Services and Contact sections organised for effortless reading.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Mobile &amp; Desktop Responsive</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Smooth adaptation across smartphones, tablets and desktop browsers.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Contact &amp; WhatsApp Integration</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Built-in enquiry form and direct WhatsApp button for instant customer messages.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Clean UI &amp; Clear Layout</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Crisp typography, high-contrast presentation and clear call-to-action flow.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Basic SEO Setup</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Foundational metadata, headings and semantic tags so search engines can index
+                                        your site.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Fast Performance Baseline</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Clean, lightweight front-end engineering for quick initial page loads.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Free Domain (1st Year)</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Standard domain registration included for Year 1, subject to availability;
+                                        renewal is client&apos;s responsibility.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>5 FREE Custom Promo Posters</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Manually designed custom posters by Forge Softwares (zero AI-generated artwork);
+                                        extra posters quoted separately.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>30-Day Technical Support</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Post-delivery technical assistance for 30 days.
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div
+                            class="mt-6 pt-5 border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <p class="text-xs font-medium text-[#6e6e73]">
+                                One-time payment &middot; Hosting, paid third-party tools &amp; extra scope separate if
+                                not included.
+                            </p>
+                            <button type="button" onclick="requestPackageFromModal('Basic Website')"
+                                class="fm-modal-cta inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[#09090b] text-white text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap">
+                                Choose Basic Package
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sub-Panel: Pro Website -->
+                    <div id="pkgDetail-web-pro" class="hidden pt-4" style="font-family: var(--apple-font);">
+                        <div
+                            class="pb-4 border-b border-black/10 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+                            <div>
+                                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1B48E8]">
+                                    Website Development &middot; Multi-Page Growth Plan
+                                </p>
+                                <h3
+                                    class="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-[#1d1d1f] mt-1">
+                                    Pro Website
+                                </h3>
+                            </div>
+                            <div class="shrink-0 sm:text-right">
+                                <span id="pkgModalPrice-web-pro" data-price-in="₹15,000" data-price-us="$599"
+                                    class="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-[#000000]">₹15,000</span>
+                                <p data-currency-in="INR · One-time payment" data-currency-us="USD · One-time payment"
+                                    class="text-xs font-medium text-[#6e6e73] mt-0.5 whitespace-nowrap">
+                                    INR · One-time payment
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-5">
+                            <h4 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6e6e73] mb-3">
+                                What's Included (14 Inclusions)
+                            </h4>
+                            <ul class="divide-y divide-black/[0.06] text-[13px]">
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Multi-Page Custom Website</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Complete multi-page custom architecture structured cleanly around your services
+                                        and brand.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Dedicated Service Pages</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Individual views for your core services, company story, showcase items and
+                                        contact info.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Modern UI &amp; Responsive Layout</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Consistent visual hierarchy tailored cleanly for mobile, tablet and desktop
+                                        screens.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Image &amp; Video Integration</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Showcase photography and embedded product or walkthrough videos seamlessly.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Enquiry &amp; Contact Forms</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Structured intake forms built to convert visitors into qualified customer leads.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>WhatsApp Integration</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Direct WhatsApp chat triggers and enquiry links placed strategically across
+                                        pages.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Social Media Integration</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Connect your website directly to Instagram and key brand social profiles.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>User-Friendly Navigation</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Intuitive navigation structure guiding visitors quickly to pages and enquiry
+                                        actions.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Clean Interactive Elements</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Tactile button states, smooth transitions and clear feedback across
+                                        interactions.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>On-Page SEO Setup</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Structured meta titles, descriptions, headings and semantic tags for search
+                                        visibility.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Performance Optimisation</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Lean assets and speed tuning for smooth browsing across connections.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Free Domain (1st Year)</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Standard domain registration included for Year 1, subject to availability;
+                                        renewal is client&apos;s responsibility.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>5 FREE Custom Promo Posters</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Manually designed custom posters by Forge Softwares (zero AI-generated artwork);
+                                        extra posters quoted separately.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>30-Day Technical Support</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Post-delivery technical assistance for 30 days.
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div
+                            class="mt-6 pt-5 border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <p class="text-xs font-medium text-[#6e6e73]">
+                                One-time payment &middot; Hosting, paid third-party tools &amp; extra scope separate if
+                                not included.
+                            </p>
+                            <button type="button" onclick="requestPackageFromModal('Pro Website')"
+                                class="inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[#09090b] text-white text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap">
+                                Choose This Package
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Detail Panel 7: Premium Website -->
+                    <div id="pkgDetail-web-premium" class="hidden" style="font-family: var(--apple-font);">
+                        <div class="pb-5 pr-10 border-b border-black/10">
+                            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6e6e73]">
+                                Website Development &middot; Animated &amp; Motion-Based Plan
+                            </p>
+                            <div class="mt-2 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+                                <h3 class="font-serif text-2xl sm:text-3xl font-normal tracking-tight text-[#1d1d1f]">
+                                    Premium Website
+                                </h3>
+                                <div class="shrink-0 sm:text-right">
+                                    <span id="pkgModalPrice-web-premium" data-price-in="₹35,000" data-price-us="$1,500"
+                                        class="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-[#000000]">₹35,000</span>
+                                    <p data-currency-in="INR · One-time payment"
+                                        data-currency-us="USD · One-time payment"
+                                        class="text-xs font-medium text-[#6e6e73] mt-0.5 whitespace-nowrap">
+                                        INR · One-time payment
+                                    </p>
+                                </div>
+                            </div>
+                            <p class="mt-3 text-[13.5px] text-[#424245] leading-relaxed">
+                                Our flagship animated and motion-based website package for brands that demand fluid
+                                choreography, visual depth and standout engineering.
+                            </p>
+                        </div>
+
+                        <div class="mt-5">
+                            <h4 class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6e6e73] mb-3">
+                                What's Included (17 Inclusions)
+                            </h4>
+                            <ul class="divide-y divide-black/[0.06] text-[13px]">
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Custom Animated Website</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Fully custom animated and motion-based web experience tailored to your brand.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Smooth Motion Flow</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Cohesive scroll choreography and visual continuity across sections.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Interactive Micro-Interactions</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Responsive hover states, transitions and purposeful tactile interactions.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Custom UI/UX Architecture</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Bespoke modern interface layout engineered for clarity and visual prestige.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Multi-Page / Modular Layout</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Modular multi-page structure built to showcase complex offerings cleanly.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Visual Depth &amp; Animated Layers</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Multi-layer depth cards and interactive showcase components.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Mobile &amp; Desktop Motion Fit</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Motion choreography tuned for both high-refresh desktops and mobile devices.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>High-Conversion CTA Flow</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Clear enquiry pathways encouraging visitors to request quotes and calls.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Forms &amp; Priority WhatsApp</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Integrated contact forms paired with direct WhatsApp priority buttons.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Social Media Integration</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Clean linking across all active social channels.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Full Rich Media Integration</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Integrated photography, product visuals, video embeds and motion layers.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>On-Page SEO Setup</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Clean metadata, semantic hierarchy and structured markup (no guaranteed
+                                        rankings).
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Advanced Performance Tuning</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        GPU-composited animations and optimised loading for smooth framerates.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Cross-Device Pre-Launch QA</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Comprehensive layout, interaction and motion verification before go-live.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>Free Domain (1st Year)</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Standard domain registration included for Year 1, subject to availability;
+                                        renewal is client&apos;s responsibility.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>5 FREE Custom Promo Posters</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Manually designed custom posters by Forge Softwares (zero AI-generated artwork);
+                                        extra posters quoted separately.
+                                    </span>
+                                </li>
+                                <li
+                                    class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                    <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#1d1d1f]">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                            aria-hidden="true">
+                                            <use href="#li-check" />
+                                        </svg>
+                                        <span>30-Day Technical Support</span>
+                                    </span>
+                                    <span class="pl-6 sm:pl-0 text-[#424245] leading-snug">
+                                        Dedicated post-launch technical assistance for 30 days.
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div
+                            class="mt-6 pt-5 border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <p class="text-xs font-medium text-[#6e6e73]">
+                                One-time payment &middot; Hosting, paid third-party tools &amp; extra scope separate if
+                                not included.
+                            </p>
+                            <button type="button" onclick="requestPackageFromModal('Premium Website')"
+                                class="inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[#09090b] text-white text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap">
+                                Get Started
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Shared Promotional Posters & Terms Footer inside #pkgDetail-website-dev -->
+                    <div
+                        class="mt-5 pt-4 border-t border-black/10 bg-[#f5f5f7] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1 text-[11.5px] text-[#424245]">
+                            <p><strong class="text-[#1d1d1f]">5 FREE Custom Posters:</strong> Manually created by Forge
+                                Softwares (no AI-generated artwork); additional posters quoted separately.</p>
+                            <p><strong class="text-[#1d1d1f]">Payment &amp; Terms:</strong> One-time fee, no
+                                subscription.
+                                1st-year standard domain included (subject to availability; renewal is client&apos;s
+                                responsibility). Hosting &amp; extra scope billed separately if not included.</p>
+                        </div>
+                        <button type="button" onclick="requestPackageFromModal('Website Development Consultation')"
+                            class="inline-flex items-center justify-center py-2 px-5 rounded-full bg-[#09090b] text-white text-xs font-semibold hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap shrink-0">
+                            Discuss Your Project
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
     </div>
 
     <script>
@@ -14340,7 +13951,10 @@
             }
         };
 
-        let currentRegion = localStorage.getItem("forge_selected_region") || "IN";
+        let currentRegion = "IN";
+        try {
+            currentRegion = localStorage.getItem("forge_selected_region") || "IN";
+        } catch (e) { }
         if (!REGION_CONFIG[currentRegion]) currentRegion = "IN";
         let currentSelectedPricingPlan = "Forge Restaurant Digital System";
 
@@ -14482,7 +14096,12 @@
             // Initialize Skiper 52 Interactive Cards Showcase
             initSkiperCards();
             // Initialize Apple Pricing Selector
-            const initialRegion = (typeof localStorage !== "undefined" && localStorage.getItem("forge_selected_region")) || "IN";
+            let initialRegion = "IN";
+            try {
+                if (typeof localStorage !== "undefined") {
+                    initialRegion = localStorage.getItem("forge_selected_region") || "IN";
+                }
+            } catch (e) { }
             switchRegion(initialRegion);
             selectPricingPlan("Forge Restaurant Digital System");
 
@@ -15221,17 +14840,31 @@
                 });
             }
 
-            // Scroll Reveal Observer
+            // Scroll Reveal Observer (Apple-style silky entrance with guaranteed visibility)
             const reveals = document.querySelectorAll('.reveal');
-            const revealObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("active");
-                        observer.unobserve(entry.target);
-                    }
+            const revealVisibleInViewport = () => {
+                const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+                reveals.forEach(el => {
+                    if (el.classList.contains('active')) return;
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top <= vh + 120) el.classList.add('active');
                 });
-            }, { threshold: 0.05, rootMargin: "40px 0px" });
-            reveals.forEach(r => revealObserver.observe(r));
+            };
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("active");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.01, rootMargin: "120px 0px" });
+                reveals.forEach(r => revealObserver.observe(r));
+                window.addEventListener('scroll', revealVisibleInViewport, { passive: true });
+                requestAnimationFrame(revealVisibleInViewport);
+            } else {
+                reveals.forEach(r => r.classList.add("active"));
+            }
 
             // Stat Counters Count-Up
             const counters = document.querySelectorAll('.stat-counter');
@@ -15494,6 +15127,243 @@
                     }, { passive: true });
                 });
             }
+            // WebGL Grass Hills Layer (guarded & reduced-motion compliant)
+            (function initFlowmeadHeroVisuals() {
+                const heroSection = document.getElementById('home');
+                const wrap = document.getElementById('grass-hills-wrap');
+                const canvas = document.getElementById('grass-canvas');
+                let heroVisible = true;
+
+                if (heroSection && 'IntersectionObserver' in window) {
+                    const heroVisObs = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            heroVisible = entry.isIntersecting;
+                        });
+                    }, { threshold: 0.01 });
+                    heroVisObs.observe(heroSection);
+                }
+
+                const pointer = { normX: 0.5, normY: 0.5, centeredX: 0, centeredY: 0 };
+                if (heroSection && !prefersReducedMotion) {
+                    heroSection.addEventListener('pointermove', (e) => {
+                        const rect = heroSection.getBoundingClientRect();
+                        if (!rect.width || !rect.height) return;
+                        pointer.normX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                        pointer.normY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+                        pointer.centeredX = pointer.normX * 2 - 1;
+                        pointer.centeredY = pointer.normY * 2 - 1;
+                    }, { passive: true });
+
+                    heroSection.addEventListener('pointerleave', () => {
+                        pointer.normX = 0.5;
+                        pointer.normY = 0.5;
+                        pointer.centeredX = 0;
+                        pointer.centeredY = 0;
+                    }, { passive: true });
+                }
+
+                if (!wrap || !canvas || typeof canvas.getContext !== 'function') return;
+                const TEX_W = 1440;
+                const TEX_H = 617;
+                canvas.width = TEX_W;
+                canvas.height = TEX_H;
+
+                const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
+                if (!gl) {
+                    wrap.innerHTML = '<div class="fm-grass-fallback"></div>';
+                    return;
+                }
+
+                const vsSource = `
+                  attribute vec2 a_pos;
+                  varying vec2 v_uv;
+                  void main() {
+                    v_uv = vec2(a_pos.x * 0.5 + 0.5, 0.5 - a_pos.y * 0.5);
+                    gl_Position = vec4(a_pos, 0.0, 1.0);
+                  }
+                `;
+                const fsSource = `
+                  precision mediump float;
+                  uniform sampler2D u_tex0;
+                  uniform sampler2D u_tex1;
+                  uniform float u_mix;
+                  varying vec2 v_uv;
+                  void main() {
+                    vec4 c0 = texture2D(u_tex0, v_uv);
+                    vec4 c1 = texture2D(u_tex1, v_uv);
+                    vec3 col = mix(c0.rgb, c1.rgb, u_mix);
+                    float maxRG = max(col.r, col.g);
+                    float d = col.b - maxRG;
+                    float alpha = 1.0 - smoothstep(0.05, 0.26, d);
+                    col.b = min(col.b, maxRG + 0.02);
+                    gl_FragColor = vec4(col * alpha, alpha);
+                  }
+                `;
+
+                function compileShader(type, src) {
+                    const sh = gl.createShader(type);
+                    gl.shaderSource(sh, src);
+                    gl.compileShader(sh);
+                    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+                    return sh;
+                }
+
+                const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+                const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+                if (!vs || !fs) {
+                    wrap.innerHTML = '<div class="fm-grass-fallback"></div>';
+                    return;
+                }
+
+                const program = gl.createProgram();
+                gl.attachShader(program, vs);
+                gl.attachShader(program, fs);
+                gl.linkProgram(program);
+                gl.useProgram(program);
+
+                const quadBuf = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
+                const aPos = gl.getAttribLocation(program, 'a_pos');
+                gl.enableVertexAttribArray(aPos);
+                gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+                gl.uniform1i(gl.getUniformLocation(program, 'u_tex0'), 0);
+                gl.uniform1i(gl.getUniformLocation(program, 'u_tex1'), 1);
+                const uMix = gl.getUniformLocation(program, 'u_mix');
+
+                function createTex(source) {
+                    try {
+                        const tex = gl.createTexture();
+                        gl.bindTexture(gl.TEXTURE_2D, tex);
+                        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+                        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+                        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+                        return tex;
+                    } catch (e) {
+                        return null;
+                    }
+                }
+
+                let stillTexture = null;
+                const cachedFrames = [];
+                let videoCached = false;
+
+                const stillImg = new Image();
+                stillImg.crossOrigin = 'anonymous';
+                stillImg.src = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_011841_525d6bab-30c3-4351-8bc6-64494d1c6e19.png&w=1600&q=88';
+                stillImg.onload = () => {
+                    const tex = createTex(stillImg);
+                    if (tex) stillTexture = tex;
+                    else wrap.innerHTML = '<div class="fm-grass-fallback"></div>';
+                };
+                stillImg.onerror = () => { wrap.innerHTML = '<div class="fm-grass-fallback"></div>'; };
+
+                if (!prefersReducedMotion) {
+                    const video = document.createElement('video');
+                    video.crossOrigin = 'anonymous';
+                    video.muted = true;
+                    video.playsInline = true;
+                    video.preload = 'metadata';
+                    video.src = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261204_012027_448324b2-f1f7-48a8-8981-0699adc017d7.mp4';
+                    const off = document.createElement('canvas');
+                    off.width = TEX_W;
+                    off.height = TEX_H;
+                    const offCtx = off.getContext('2d');
+                    let lastT = -1;
+                    const CAPTURE_STEP = 0.14;
+                    let captureFailed = false;
+
+                    function captureLoop() {
+                        if (captureFailed) return;
+                        if (video.paused || video.ended) {
+                            if (cachedFrames.length > 4) videoCached = true;
+                            return;
+                        }
+                        if (video.currentTime - lastT >= CAPTURE_STEP && video.readyState >= 2) {
+                            lastT = video.currentTime;
+                            try {
+                                offCtx.drawImage(video, 0, 0, TEX_W, TEX_H);
+                                const tex = createTex(off);
+                                if (tex) cachedFrames.push(tex);
+                                else { captureFailed = true; return; }
+                            } catch (e) {
+                                captureFailed = true;
+                                return;
+                            }
+                        }
+                        if (typeof video.requestVideoFrameCallback === 'function') video.requestVideoFrameCallback(captureLoop);
+                        else requestAnimationFrame(captureLoop);
+                    }
+
+                    video.addEventListener('error', () => { captureFailed = true; });
+                    video.addEventListener('loadeddata', () => {
+                        video.play().then(() => {
+                            if (typeof video.requestVideoFrameCallback === 'function') video.requestVideoFrameCallback(captureLoop);
+                            else requestAnimationFrame(captureLoop);
+                        }).catch(() => { });
+                    });
+                    video.addEventListener('ended', () => {
+                        if (cachedFrames.length > 4) videoCached = true;
+                    });
+                }
+
+                let smoothX = 0.5;
+                let smoothPx = 0;
+                let smoothPy = 0;
+
+                function renderGrass(now) {
+                    if (heroVisible) {
+                        gl.viewport(0, 0, TEX_W, TEX_H);
+                        gl.clearColor(0, 0, 0, 0);
+                        gl.clear(gl.COLOR_BUFFER_BIT);
+
+                        if (prefersReducedMotion) {
+                            if (stillTexture) {
+                                gl.activeTexture(gl.TEXTURE0);
+                                gl.bindTexture(gl.TEXTURE_2D, stillTexture);
+                                gl.activeTexture(gl.TEXTURE1);
+                                gl.bindTexture(gl.TEXTURE_2D, stillTexture);
+                                gl.uniform1f(uMix, 0.0);
+                                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                            }
+                            return;
+                        }
+
+                        smoothX += (pointer.normX - smoothX) * 0.065;
+                        smoothPx += (-pointer.centeredX * 16 - smoothPx) * 0.07;
+                        smoothPy += (-pointer.centeredY * 6 - smoothPy) * 0.07;
+                        wrap.style.transform = `translate3d(${smoothPx.toFixed(1)}px, ${smoothPy.toFixed(1)}px, 0)`;
+
+                        if (videoCached && cachedFrames.length > 1) {
+                            const t = now * 0.001;
+                            const sway = (Math.sin(t * 0.85) * 0.65 + Math.sin(t * 1.43) * 0.35) * 0.09;
+                            const pos = Math.max(0, Math.min(1, smoothX + sway));
+                            const maxIdx = cachedFrames.length - 1;
+                            const exact = pos * maxIdx;
+                            const i0 = Math.floor(exact);
+                            const i1 = Math.min(maxIdx, i0 + 1);
+                            gl.activeTexture(gl.TEXTURE0);
+                            gl.bindTexture(gl.TEXTURE_2D, cachedFrames[i0]);
+                            gl.activeTexture(gl.TEXTURE1);
+                            gl.bindTexture(gl.TEXTURE_2D, cachedFrames[i1]);
+                            gl.uniform1f(uMix, exact - i0);
+                            gl.drawArrays(gl.TRIANGLES, 0, 6);
+                        } else if (stillTexture) {
+                            gl.activeTexture(gl.TEXTURE0);
+                            gl.bindTexture(gl.TEXTURE_2D, stillTexture);
+                            gl.activeTexture(gl.TEXTURE1);
+                            gl.bindTexture(gl.TEXTURE_2D, stillTexture);
+                            gl.uniform1f(uMix, 0.0);
+                            gl.drawArrays(gl.TRIANGLES, 0, 6);
+                        }
+                    }
+                    if (!prefersReducedMotion) requestAnimationFrame(renderGrass);
+                }
+                requestAnimationFrame(renderGrass);
+            })();
         });
     </script>
 
@@ -15666,4 +15536,4 @@
     </svg>
 </body>
 
-</html> 
+</html>
