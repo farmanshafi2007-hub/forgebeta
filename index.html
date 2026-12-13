@@ -767,200 +767,6 @@
             stroke: #09090b !important;
         }
 
-        .outer-motion,
-        .inner-motion,
-        #cards-container,
-        .card-motion {
-            pointer-events: auto !important;
-        }
-
-        /* Outer entrance animation */
-        .outer-motion {
-            opacity: 0;
-            transform: translate3d(0, 12px, 0);
-            animation: outerEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) 0.02s forwards;
-        }
-
-        @keyframes outerEnter {
-            to {
-                opacity: 1;
-                transform: translate3d(0, 0, 0);
-            }
-        }
-
-        /* Inner entrance animation */
-        .inner-motion {
-            opacity: 0;
-            animation: innerEnter 0.24s ease-out forwards;
-        }
-
-        @keyframes innerEnter {
-            to {
-                opacity: 1;
-            }
-        }
-
-        #cards-container {
-            contain: layout style;
-        }
-
-        /* Butter-smooth GPU-composited card container */
-        .card-motion {
-            width: 5rem;
-            height: 24rem;
-            flex-shrink: 0;
-            position: relative;
-            overflow: hidden;
-            border-radius: 1.5rem;
-            cursor: pointer;
-            background-color: #e2e0dd;
-            contain: layout paint style;
-            transform: translate3d(0, 0, 0);
-            backface-visibility: hidden;
-            box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.06);
-            transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .card-motion.is-active {
-            width: 24rem;
-            box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.22);
-        }
-
-        /* Fixed 24rem width inner image prevents browser from recalculating object-fit crop on every frame */
-        .card-img-wrapper {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            width: 24rem;
-            height: 24rem;
-            transform: translate3d(-50%, 0, 0) scale(1.04);
-            backface-visibility: hidden;
-            pointer-events: none;
-            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .card-motion.is-active .card-img-wrapper {
-            transform: translate3d(-50%, 0, 0) scale(1);
-        }
-
-        .card-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            pointer-events: none;
-            user-select: none;
-            -webkit-user-drag: none;
-            opacity: 0;
-            transition: opacity 0.22s ease-out;
-        }
-
-        .card-img.is-loaded {
-            opacity: 1;
-        }
-
-        /* Smooth AnimatePresence fade + subtle slide for active metadata */
-        .presence-gradient {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.1), transparent);
-            z-index: 10;
-            opacity: 0;
-            transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-        }
-
-        .card-motion.is-active .presence-gradient {
-            opacity: 1;
-        }
-
-        .presence-code {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            justify-content: flex-end;
-            padding: 1rem;
-            z-index: 20;
-            opacity: 0;
-            transform: translate3d(0, 6px, 0);
-            transition:
-                opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
-                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
-            pointer-events: none;
-        }
-
-        .presence-code-text {
-            text-align: left;
-            font-size: 0.75rem;
-            line-height: 1rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            color: rgba(255, 255, 255, 0.65);
-            margin: 0;
-        }
-
-        .card-motion.is-active .presence-code {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
-        }
-
-        /* ─── ULTRA-SMOOTH RESPONSIVE CARD SCALING (LAPTOP, TABLET & MOBILE) ─── */
-        @media (min-width: 901px) and (max-width: 1366px) {
-            .card-motion {
-                width: 3.6rem;
-                height: 21rem;
-            }
-
-            .card-motion.is-active {
-                width: 19.5rem;
-            }
-
-            .card-img-wrapper {
-                width: 19.5rem;
-                height: 21rem;
-            }
-        }
-
-        @media (max-width: 900px) {
-            .card-motion {
-                width: 2.25rem;
-                height: 18.5rem;
-            }
-
-            .card-motion.is-active {
-                width: 15.5rem;
-            }
-
-            .card-img-wrapper {
-                width: 15.5rem;
-                height: 18.5rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .card-motion {
-                width: 1.4rem;
-                height: 16rem;
-                border-radius: 0.95rem;
-            }
-
-            .card-motion.is-active {
-                width: 12.8rem;
-            }
-
-            .card-img-wrapper {
-                width: 12.8rem;
-                height: 16rem;
-            }
-        }
-
-
         /* HERO UI & COPY COMPOSITION */
         .hero-ui {
             position: relative;
@@ -2109,6 +1915,7 @@
                     #09090b 278deg,
                     #09090b 360deg);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
             pointer-events: none;
@@ -2221,6 +2028,7 @@
             font-weight: 400;
             display: -webkit-box;
             -webkit-line-clamp: 3;
+            line-clamp: 3;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
@@ -4752,6 +4560,7 @@
         input:where([type=reset]),
         input:where([type=submit]) {
             -webkit-appearance: button;
+            appearance: button;
             background-color: transparent;
             background-image: none
         }
@@ -4775,15 +4584,18 @@
 
         [type=search] {
             -webkit-appearance: textfield;
+            appearance: textfield;
             outline-offset: -2px
         }
 
         ::-webkit-search-decoration {
-            -webkit-appearance: none
+            -webkit-appearance: none;
+            appearance: none
         }
 
         ::-webkit-file-upload-button {
             -webkit-appearance: button;
+            appearance: button;
             font: inherit
         }
 
@@ -7591,7 +7403,7 @@
             position: relative;
             z-index: 71;
             width: 100%;
-            min-height: 36px;
+            min-height: 38px;
             background: #0B0B0F;
             color: #FFFFFF;
             border-bottom: 1px solid rgba(255, 255, 255, 0.14);
@@ -7599,7 +7411,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 7px 44px;
+            padding: 8px 46px;
             text-align: center;
         }
 
@@ -7607,16 +7419,23 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 5px;
             color: #FFFFFF;
             font-family: inherit;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 500;
-            letter-spacing: 0.11em;
+            letter-spacing: 0.1em;
             line-height: 1.35;
             text-transform: uppercase;
             text-decoration: none;
+            padding: 2px 4px;
             transition: opacity 0.18s ease;
             touch-action: manipulation;
+        }
+
+        .fm-ann-arrow {
+            display: inline-block;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .fm-announcement-link:hover,
@@ -7625,6 +7444,11 @@
             text-underline-offset: 4px;
             text-decoration-thickness: 1px;
             color: #FFFFFF;
+        }
+
+        .fm-announcement-link:hover .fm-ann-arrow,
+        .fm-announcement-link:focus-visible .fm-ann-arrow {
+            transform: translateX(2px);
         }
 
         .fm-announcement-link:focus-visible {
@@ -7637,12 +7461,12 @@
             right: 12px;
             top: 50%;
             transform: translateY(-50%);
-            width: 28px;
-            height: 28px;
+            width: 30px;
+            height: 30px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: rgba(255, 255, 255, 0.68);
+            color: rgba(255, 255, 255, 0.72);
             background: transparent;
             border: none;
             padding: 0;
@@ -7664,18 +7488,202 @@
 
         @media (max-width: 480px) {
             #announcementBar {
-                min-height: 34px;
-                padding: 7px 38px 7px 14px;
+                min-height: 40px;
+                padding: 8px 42px 8px 14px;
             }
 
             .fm-announcement-link {
-                font-size: 10.5px;
-                letter-spacing: 0.085em;
+                font-size: 11px;
+                letter-spacing: 0.08em;
             }
 
             .fm-announcement-close {
                 right: 6px;
             }
+        }
+
+        /* Farman's Letter Editorial Modal (Responsive Mobile & Laptop Reader inside index.html) */
+        #letterModal {
+            background: rgba(11, 11, 15, 0.82);
+        }
+
+        #letterContent {
+            max-width: 740px;
+            width: 100%;
+            height: 100%;
+            border-radius: 0 !important;
+            border: none;
+            background: #FFFFFF;
+            color: #0B0B0F;
+            box-shadow: 0 24px 72px rgba(11, 11, 15, 0.28);
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        @media (min-width: 640px) {
+            #letterContent {
+                width: min(92vw, 740px);
+                height: auto;
+                max-height: 90dvh;
+                border: 1px solid #D4D4D8;
+            }
+        }
+
+        .fm-letter-topbar {
+            background: #FFFFFF;
+            border-bottom: 1px solid #E6E7EC;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 640px) {
+            .fm-letter-topbar {
+                padding: 14px 28px;
+            }
+        }
+
+        .fm-letter-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13.5px;
+            font-weight: 500;
+            letter-spacing: -0.015em;
+            color: #0B0B0F;
+        }
+
+        .fm-letter-mark {
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #0B0B0F;
+            flex-shrink: 0;
+        }
+
+        .fm-letter-mark svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        .fm-letter-scroll {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            flex: 1;
+            background: #FFFFFF;
+            padding: 28px 20px 40px;
+        }
+
+        @media (min-width: 640px) {
+            .fm-letter-scroll {
+                padding: 44px 52px 52px;
+            }
+        }
+
+        .fm-letter-article {
+            max-width: 610px;
+            margin: 0 auto;
+        }
+
+        .fm-letter-eyebrow {
+            margin: 0 0 10px;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #1B48E8;
+        }
+
+        .fm-letter-title {
+            margin: 0 0 22px;
+            font-family: 'Instrument Serif', Georgia, serif !important;
+            font-weight: 400 !important;
+            font-size: clamp(2rem, 4.6vw, 3.1rem) !important;
+            line-height: 1.06 !important;
+            letter-spacing: -0.025em !important;
+            color: #0B0B0F;
+        }
+
+        .fm-letter-salutation {
+            margin: 0 0 18px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #0B0B0F;
+            line-height: 1.6;
+        }
+
+        .fm-letter-article p:not(.fm-letter-eyebrow):not(.fm-letter-salutation):not(.fm-letter-sig-line) {
+            margin: 0 0 16px;
+            font-size: clamp(15.5px, 1.35vw, 16.75px);
+            line-height: 1.72;
+            color: #27272A;
+        }
+
+        .fm-letter-heading {
+            margin: 30px 0 12px;
+            font-family: 'Instrument Serif', Georgia, serif !important;
+            font-weight: 400 !important;
+            font-size: clamp(1.45rem, 2.6vw, 1.9rem) !important;
+            line-height: 1.18 !important;
+            letter-spacing: -0.02em !important;
+            color: #0B0B0F;
+        }
+
+        .fm-letter-signature {
+            margin-top: 32px;
+            padding-top: 22px;
+            border-top: 1px solid #E6E7EC;
+        }
+
+        .fm-letter-sig-line {
+            margin: 0 0 3px;
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: #0B0B0F;
+        }
+
+        .fm-letter-sig-line.is-bold {
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .fm-letter-sig-line.is-tagline {
+            margin-top: 12px;
+            font-style: italic;
+            color: #52525B;
+        }
+
+        .fm-letter-actions {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #E6E7EC;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .fm-letter-close-cta {
+            min-height: 42px;
+            padding: 10px 20px;
+            background: #0B0B0F;
+            color: #FFFFFF;
+            font-family: 'Geist', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid #0B0B0F;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        .fm-letter-close-cta:hover {
+            background: #1B48E8;
+            border-color: #1B48E8;
         }
 
         /* ======================================================================
@@ -7734,11 +7742,18 @@
         }
 
         #home.skiper-hero-stage .hero-ui {
-            padding-top: calc(84px + var(--sai-top)) !important;
-            padding-bottom: 0 !important;
+            padding-top: calc(96px + var(--sai-top)) !important;
+            padding-bottom: clamp(135px, 16vw, 220px) !important;
             position: relative;
             z-index: 20 !important;
             pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            #home.skiper-hero-stage .hero-ui {
+                padding-top: calc(82px + var(--sai-top)) !important;
+                padding-bottom: clamp(95px, 20vw, 145px) !important;
+            }
         }
 
         /* Navbar */
@@ -8154,91 +8169,8 @@
         }
 
         /* ======================================================================
-           4. HERO SKIPER SHOWCASE STAGE + GRASS HORIZON
+           4. HERO GRASS HORIZON
            ====================================================================== */
-        .fm-hero-stage-outer {
-            position: relative;
-            z-index: 16;
-            width: 100%;
-            max-width: 1180px;
-            margin: 12px auto 48px;
-            padding: 0 18px;
-        }
-
-        @media (max-width: 900px) {
-            .fm-hero-stage-outer {
-                margin: 8px auto 34px;
-                padding: 0 12px;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .fm-hero-stage-outer {
-                padding: 0 10px;
-                margin: 4px auto 24px;
-            }
-        }
-
-        #cards-container {
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            padding: 8px 4px;
-        }
-
-        #cards-container::-webkit-scrollbar {
-            display: none;
-        }
-
-        #cards-container .card-motion {
-            border-radius: 0 !important;
-            background: linear-gradient(180deg, #163CC1 0%, #0D2378 100%) !important;
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            box-shadow: 0 12px 28px rgba(8, 22, 82, 0.28);
-        }
-
-        #cards-container .card-img {
-            color: transparent;
-        }
-
-        #cards-container .card-motion.is-active {
-            border-color: var(--fm-white);
-            box-shadow: 0 22px 48px -8px rgba(8, 22, 82, 0.52);
-        }
-
-        @media (min-width: 901px) and (max-width: 1160px) {
-            #cards-container .card-motion {
-                width: 3.35rem;
-                height: 20.5rem;
-            }
-
-            #cards-container .card-motion.is-active {
-                width: 18.5rem;
-            }
-
-            #cards-container .card-img-wrapper {
-                width: 18.5rem;
-                height: 20.5rem;
-            }
-        }
-
-        @media (max-width: 640px) {
-            #cards-container .card-motion {
-                width: clamp(1.05rem, 4.1vw, 1.45rem);
-                height: 15.5rem;
-                border-radius: 0 !important;
-            }
-
-            #cards-container .card-motion.is-active {
-                width: clamp(10.5rem, 42vw, 13.5rem);
-            }
-
-            #cards-container .card-img-wrapper {
-                width: clamp(10.5rem, 42vw, 13.5rem);
-                height: 15.5rem;
-            }
-        }
-
-        /* WebGL Grass Hills Layer */
         .fm-grass-hills-wrap {
             position: absolute;
             left: -2.5%;
@@ -9585,7 +9517,7 @@
 
     <!-- Slim Top Announcement Bar -->
     <aside id="announcementBar" aria-label="Letter Announcement">
-        <a href="farman-letter.pdf" target="_blank" rel="noopener noreferrer" class="fm-announcement-link">READ FARMAN'S LETTER &rarr;</a>
+        <a href="#letter" onclick="event.preventDefault(); openLetterModal();" class="fm-announcement-link">READ FARMAN'S LETTER <span class="fm-ann-arrow" aria-hidden="true">&rarr;</span></a>
         <button type="button" onclick="dismissAnnouncementBar()" class="fm-announcement-close" aria-label="Dismiss announcement">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -9762,15 +9694,6 @@
                                 <use href="#li-arrow-up-right" />
                             </svg>
                         </a>
-                    </div>
-                </div>
-
-                <!-- Skiper52 Interactive Showcase -->
-                <div class="outer-motion fm-hero-stage-outer flex flex-col items-center">
-                    <div class="inner-motion w-full flex items-center justify-center">
-                        <div id="cards-container"
-                            class="flex w-full items-center justify-center gap-1 sm:gap-1.5 touch-pan-y overflow-x-auto no-scrollbar py-1">
-                        </div>
                     </div>
                 </div>
             </div>
@@ -12455,6 +12378,85 @@
                                     </svg>
                                     <span>Lead Capture</span>
                                 </span>
+                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
+                                    Capture and organise potential customer enquiries through the website.
+                                </span>
+                            </li>
+                            <li
+                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                        aria-hidden="true">
+                                        <use href="#li-check" />
+                                    </svg>
+                                    <span>Premium UGC-Style Property Showcase Videos</span>
+                                </span>
+                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
+                                    Includes 5 premium UGC-style property showcase videos to present properties through
+                                    engaging, authentic-looking video content. Additional videos can be purchased
+                                    separately at an extra cost.
+                                </span>
+                            </li>
+                            <li
+                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
+                                    Capture and organise potential customer enquiries through the website.
+                                </span>
+                            </li>
+                            <li
+                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                        aria-hidden="true">
+                                        <use href="#li-check" />
+                                    </svg>
+                                    <span>Premium UGC-Style Property Showcase Videos</span>
+                                </span>
+                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
+                                    Includes 5 premium UGC-style property showcase videos to present properties through
+                                    engaging, authentic-looking video content. Additional videos can be purchased
+                                    separately at an extra cost.
+                                </span>
+                            </li>
+                            <li
+                                class="py-2.5 first:pt-1 last:pb-1 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-5">
+                                <span class="flex items-center gap-2.5 sm:w-64 shrink-0 font-medium text-[#09090b]">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-check w-3.5 h-3.5 text-[#09090b] shrink-0"
+                                        aria-hidden="true">
+                                        <use href="#li-check" />
+                                    </svg>
+                                    <span>30-Day Technical Support</span>
+                                </span>
+                                <span class="pl-6 sm:pl-0 text-neutral-600 leading-snug">
+                                    Technical assistance and support for 30 days after delivery.
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div
+                        class="mt-6 pt-5 border-t border-black/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <p class="text-xs font-medium text-neutral-500">
+                            One-time payment &middot; No monthly subscription for the listed package. Additional videos
+                            available separately at an additional cost.
+                        </p>
+                        <button type="button" onclick="requestPackageFromModal('Forge Real Estate Digital System')"
+                            class="inline-flex items-center justify-center py-2.5 px-6 rounded-full bg-[#09090b] text-white text-xs sm:text-[13px] font-semibold tracking-wide hover:bg-neutral-800 transition-colors cursor-pointer whitespace-nowrap">
+                            Get Started / Request This Package
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Detail Panel 3: Forge Gym Automation System -->
                 <div id="pkgDetail-gym" class="hidden" style="font-family: var(--apple-font);">
                     <div class="pb-5 pr-10 border-b border-black/10">
@@ -13842,6 +13844,133 @@
         </div>
     </div>
 
+    <!-- Farman's Letter Editorial Reader Modal (Responsive Mobile & Laptop) -->
+    <div id="letterModal"
+        class="fixed top-0 left-0 w-full h-[100dvh] z-[9999] hidden flex-col items-center justify-center p-0 sm:p-6 backdrop-blur-md transition-opacity duration-300 opacity-0 overflow-hidden mobile-fullscreen-modal"
+        role="dialog" aria-modal="true" aria-labelledby="letterModalTitle">
+        <div id="letterContent"
+            class="flex flex-col relative transform scale-95 transition-transform duration-300 mx-auto overflow-hidden mobile-fullscreen-dialog">
+            <div class="fm-letter-topbar">
+                <span class="fm-letter-brand">
+                    <span class="fm-letter-mark" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" aria-hidden="true">
+                            <defs>
+                                <mask id="forgeLetterMask">
+                                    <rect width="100" height="100" fill="black" />
+                                    <circle cx="50" cy="50" r="27" fill="white" />
+                                    <g fill="white" stroke="black" stroke-width="3" stroke-linejoin="round">
+                                        <path
+                                            d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z" />
+                                        <path
+                                            d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                            transform="rotate(45 50 50)" />
+                                        <path
+                                            d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                            transform="rotate(90 50 50)" />
+                                        <path
+                                            d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                            transform="rotate(135 50 50)" />
+                                        <path
+                                            d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                            transform="rotate(180 50 50)" />
+                                        <path
+                                            d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                            transform="rotate(225 50 50)" />
+                                        <path
+                                            d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                            transform="rotate(270 50 50)" />
+                                        <path
+                                            d="M38.5 14.5 C38.5 8.8 44 6.2 51.5 7.2 L59 8.5 C63.8 9.4 65.5 14.5 62.5 18.5 C59.5 22 55.5 22.5 52 33 L42 31 C45 23.5 41.5 21.5 39 18.5 C38.2 17.2 38.5 15.8 38.5 14.5 Z"
+                                            transform="rotate(315 50 50)" />
+                                    </g>
+                                    <path
+                                        d="M50 35.5 Q53 40.5 59 38.5 Q57.5 44 64.5 50 Q58 53.5 59 61.5 Q53 59 50 64.5 Q47 59 41 61.5 Q42.5 56 35.5 50 Q42 46.5 41 38.5 Q47 40.5 50 35.5 Z"
+                                        fill="black" />
+                                </mask>
+                            </defs>
+                            <rect width="100" height="100" fill="currentColor" mask="url(#forgeLetterMask)" />
+                        </svg>
+                    </span>
+                    <span>Forge Softwares</span>
+                </span>
+                <button type="button" onclick="closeLetterModal()"
+                    class="fm-modal-close w-10 h-10 rounded-full bg-[#F2F3F6] hover:bg-[#1B48E8] text-[#52525B] hover:text-white flex items-center justify-center transition-colors cursor-pointer focus:outline-none"
+                    aria-label="Close Farman's Letter">
+                    <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="letterScrollArea" class="fm-letter-scroll custom-scrollbar overscroll-contain">
+                <article class="fm-letter-article">
+                    <p class="fm-letter-eyebrow">Forge Softwares &middot; Founder Letter</p>
+                    <h2 id="letterModalTitle" class="fm-letter-title">A letter from Farman, Forge Softwares</h2>
+
+                    <p class="fm-letter-salutation">To the people running organizations,</p>
+
+                    <p>Most companies I talk to aren't short on data. They're swimming in it. It sits in one system for
+                        sales, another for operations, a third for finance, and a spreadsheet someone built years ago
+                        that nobody wants to touch. Everyone knows the information is in there somewhere. Getting it
+                        out in a form you can act on is the hard part.</p>
+
+                    <p>That's the problem we work on at Forge Softwares. We build data integration, analytics, and AI
+                        platforms, plus custom software when an off-the-shelf product doesn't fit.</p>
+
+                    <h3 class="fm-letter-heading">Why these things belong together</h3>
+
+                    <p>A dashboard is only as good as the data behind it. If that data is scattered across five systems,
+                        the dashboard shows you a partial picture and calls it the whole thing. AI has the same
+                        weakness. A model that knows nothing about how your business actually runs can write a nice
+                        paragraph, but it can't help you make a decision. And automating a messy process just makes the
+                        mess faster.</p>
+
+                    <p>So we start at the bottom. First connect the data. Then make it understandable. Then, once
+                        there's something solid to build on, add AI where it helps.</p>
+
+                    <h3 class="fm-letter-heading">What we believe</h3>
+
+                    <p>Some software is loud and some is useful. The software we care about is the kind people stop
+                        noticing because their work depends on it.</p>
+
+                    <p>We also think you should own your data and your systems. You shouldn't have to bend your
+                        organization around someone else's product, and you shouldn't be locked into infrastructure you
+                        can't control.</p>
+
+                    <p>And we're wary of AI added for show. If it doesn't solve a real problem in your organization, it
+                        doesn't belong there. Not every process needs to be automated, and not every company needs an AI
+                        strategy this quarter. What most need is a clearer view of what's happening inside them.</p>
+
+                    <h3 class="fm-letter-heading">What I'd ask of you</h3>
+
+                    <p>Take a hard look at the systems you run on today. Ask where people are copying numbers between
+                        screens, where reports take days to put together, and where decisions get made on gut feeling
+                        because the data is too hard to reach. Those are usually the places to start.</p>
+
+                    <p>If you'd like help working through that, we'd be glad to talk. Our job is to understand your
+                        problem properly, build something that fits, and make sure it keeps working after we've handed
+                        it over.</p>
+
+                    <div class="fm-letter-signature">
+                        <p class="fm-letter-sig-line">Sincerely,</p>
+                        <p class="fm-letter-sig-line is-bold">Farman</p>
+                        <p class="fm-letter-sig-line">Forge Softwares</p>
+                        <p class="fm-letter-sig-line">forgesoftwares.in</p>
+                        <p class="fm-letter-sig-line is-tagline">Technology. Intelligence. Execution.</p>
+                    </div>
+
+                    <div class="fm-letter-actions">
+                        <button type="button" onclick="closeLetterModal()" class="fm-letter-close-cta">
+                            &larr; Back to website
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
     <script>
         function escapeHTML(str) {
             if (typeof str !== 'string') return str;
@@ -13854,201 +13983,9 @@
         }
 
         /* ══════════════════════════════════════════════════════════════════
-   SKIPER 52 - HOVER EXPAND CARDS ENGINE
+   MULTI-REGION PRICING & LOCALIZATION ARCHITECTURE
+   Supported Currencies & Regions: India (INR), USA (USD)
 ══════════════════════════════════════════════════════════════════ */
-        const images = [
-            {
-                src: "https://skiper-ui.com/images/x.com/13.jpeg",
-                fallback: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=480&auto=format&fit=crop&q=75",
-                alt: "Illustrations by my fav AarzooAly",
-                code: "# 23",
-            },
-            {
-                src: "https://skiper-ui.com/images/x.com/32.jpeg",
-                fallback: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=480&auto=format&fit=crop&q=75",
-                alt: "Illustrations by my fav AarzooAly",
-                code: "# 23",
-            },
-            {
-                src: "https://skiper-ui.com/images/x.com/20.jpeg",
-                fallback: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=480&auto=format&fit=crop&q=75",
-                alt: "Illustrations by my fav AarzooAly",
-                code: "# 23",
-            },
-            {
-                src: "https://skiper-ui.com/images/x.com/21.jpeg",
-                fallback: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=480&auto=format&fit=crop&q=75",
-                alt: "Illustrations by my fav AarzooAly",
-                code: "# 23",
-            },
-            {
-                src: "https://skiper-ui.com/images/x.com/19.jpeg",
-                fallback: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=480&auto=format&fit=crop&q=75",
-                alt: "Illustrations by my fav AarzooAly",
-                code: "# 23",
-            },
-            {
-                src: "https://skiper-ui.com/images/x.com/1.jpeg",
-                fallback: "https://images.unsplash.com/photo-1488161628813-04466f872be2?w=480&auto=format&fit=crop&q=75",
-                alt: "Illustrations by my fav AarzooAly",
-                code: "# 23",
-            },
-            {
-                src: "https://skiper-ui.com/images/x.com/2.jpeg",
-                fallback: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=480&auto=format&fit=crop&q=75",
-                alt: "Illustrations by my fav AarzooAly",
-                code: "# 23",
-            },
-            {
-                src: "https://skiper-ui.com/images/x.com/3.jpeg",
-                fallback: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=480&auto=format&fit=crop&q=75",
-                alt: "Illustrations by my fav AarzooAly",
-                code: "# 23",
-            },
-            {
-                src: "https://skiper-ui.com/images/x.com/4.jpeg",
-                fallback: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=480&auto=format&fit=crop&q=75",
-                alt: "Illustrations by my fav AarzooAly",
-                code: "# 23",
-            },
-        ];
-
-        let activeImage = 1;
-        const cards = [];
-        const deferredImgs = [];
-        let rafId = null;
-
-        function setActiveImage(nextIndex) {
-            if (activeImage === nextIndex || nextIndex < 0 || nextIndex >= cards.length) return;
-            const prevIndex = activeImage;
-            activeImage = nextIndex;
-
-            if (rafId) cancelAnimationFrame(rafId);
-            rafId = requestAnimationFrame(() => {
-                if (cards[prevIndex]) cards[prevIndex].classList.remove('is-active');
-                if (cards[nextIndex]) cards[nextIndex].classList.add('is-active');
-                rafId = null;
-            });
-        }
-
-        function initSkiperCards() {
-            const container = document.getElementById("cards-container");
-            if (!container) return;
-
-            const fragment = document.createDocumentFragment();
-
-            images.forEach((image, index) => {
-                const card = document.createElement("div");
-                card.dataset.index = index;
-                card.className = "card-motion" + (index === activeImage ? " is-active" : "");
-
-                const imgWrapper = document.createElement("div");
-                imgWrapper.className = "card-img-wrapper";
-
-                const img = document.createElement("img");
-                img.decoding = "async";
-                img.loading = index <= 1 ? "eager" : "lazy";
-                img.fetchPriority = index === activeImage ? "high" : "low";
-                img.width = 400;
-                img.height = 600;
-                img.alt = image.alt;
-                img.className = "card-img";
-                img.onload = () => img.classList.add("is-loaded");
-                img.onerror = () => {
-                    if (image.fallback && !img.dataset.fbApplied) {
-                        img.dataset.fbApplied = "1";
-                        img.src = image.fallback;
-                    } else {
-                        img.style.opacity = "0";
-                        img.classList.add("is-loaded");
-                    }
-                };
-
-                if (index <= 1) {
-                    img.src = image.src;
-                } else {
-                    img.dataset.src = image.src;
-                    deferredImgs.push(img);
-                }
-
-                imgWrapper.appendChild(img);
-
-                const gradientOverlay = document.createElement("div");
-                gradientOverlay.className = "presence-gradient";
-
-                const codeOverlay = document.createElement("div");
-                codeOverlay.className = "presence-code";
-
-                const codeText = document.createElement("p");
-                codeText.className = "presence-code-text";
-                codeText.textContent = image.code;
-                codeOverlay.appendChild(codeText);
-
-                card.appendChild(imgWrapper);
-                card.appendChild(gradientOverlay);
-                card.appendChild(codeOverlay);
-
-                card.addEventListener("pointerenter", (e) => {
-                    if (img.dataset.src && !img.src) img.src = img.dataset.src;
-                    if (e.pointerType === "mouse" || e.pointerType === "pen") {
-                        setActiveImage(index);
-                    }
-                }, { passive: true });
-
-                card.addEventListener("click", () => {
-                    if (img.dataset.src && !img.src) img.src = img.dataset.src;
-                    setActiveImage(index);
-                }, { passive: true });
-
-                fragment.appendChild(card);
-                cards.push(card);
-            });
-
-            container.appendChild(fragment);
-
-            // Hydrate outer hero strips shortly after initial hero frame so LCP card loads with zero contention
-            if (deferredImgs.length > 0) {
-                setTimeout(() => {
-                    deferredImgs.forEach((im) => {
-                        if (im.dataset.src && !im.src) im.src = im.dataset.src;
-                    });
-                }, 120);
-            }
-
-            // Smoothly scrub across cards with rAF-throttled touch slide on mobile/tablet
-            let touchRaf = null;
-            container.addEventListener("touchmove", (e) => {
-                const touch = e.touches[0];
-                if (!touch || touchRaf) return;
-                const x = touch.clientX;
-                const y = touch.clientY;
-                touchRaf = requestAnimationFrame(() => {
-                    touchRaf = null;
-                    const target = document.elementFromPoint(x, y);
-                    const cardEl = target && target.closest(".card-motion");
-                    if (cardEl && cardEl.dataset.index !== undefined) {
-                        setActiveImage(Number(cardEl.dataset.index));
-                    }
-                });
-            }, { passive: true });
-
-            // Keyboard arrow navigation
-            window.addEventListener("keydown", (e) => {
-                let nextIdx = -1;
-                if (e.key === "ArrowRight") nextIdx = (activeImage + 1) % images.length;
-                else if (e.key === "ArrowLeft") nextIdx = (activeImage - 1 + images.length) % images.length;
-                if (nextIdx >= 0) {
-                    const cImg = cards[nextIdx] && cards[nextIdx].querySelector("img");
-                    if (cImg && cImg.dataset.src && !cImg.src) cImg.src = cImg.dataset.src;
-                    setActiveImage(nextIdx);
-                }
-            });
-        }
-
-        /* ══════════════════════════════════════════════════════════════════
-           MULTI-REGION PRICING & LOCALIZATION ARCHITECTURE
-           Supported Currencies & Regions: India (INR), USA (USD)
-        ══════════════════════════════════════════════════════════════════ */
         const REGION_CONFIG = {
             IN: {
                 name: "India",
@@ -14248,8 +14185,6 @@
                 startAnim();
             }
 
-            // Initialize Skiper 52 Interactive Cards Showcase
-            initSkiperCards();
             // Initialize Apple Pricing Selector
             let initialRegion = "IN";
             try {
@@ -14278,7 +14213,7 @@
                 } else {
                     document.body.classList.remove('nav-open');
                     document.documentElement.style.overflow = '';
-                    const hasOpenModal = document.querySelector('#enquiryModal:not(.hidden), #successModal:not(.hidden), #blogModal:not(.hidden), #packageDetailModal:not(.hidden)');
+                    const hasOpenModal = document.querySelector('#enquiryModal:not(.hidden), #successModal:not(.hidden), #blogModal:not(.hidden), #packageDetailModal:not(.hidden), #letterModal:not(.hidden)');
                     if (!hasOpenModal) {
                         document.body.style.overflow = '';
                     }
@@ -14360,7 +14295,8 @@
                 '#enquiry': { modal: document.getElementById('enquiryModal'), content: document.getElementById('enquiryContent') },
                 '#success': { modal: document.getElementById('successModal'), content: document.getElementById('successContent') },
                 '#blog': { modal: document.getElementById('blogModal'), content: document.getElementById('blogContent') },
-                '#package-details': { modal: document.getElementById('packageDetailModal'), content: document.getElementById('packageDetailContent') }
+                '#package-details': { modal: document.getElementById('packageDetailModal'), content: document.getElementById('packageDetailContent') },
+                '#letter': { modal: document.getElementById('letterModal'), content: document.getElementById('letterContent') }
             };
 
             let lastActiveElement = null;
@@ -14476,6 +14412,12 @@
                 }
             };
             window.closeBlogModal = () => closeGenericModal(modalMap['#blog'].modal, modalMap['#blog'].content);
+            window.openLetterModal = () => {
+                const letterScroll = document.getElementById('letterScrollArea');
+                if (letterScroll) letterScroll.scrollTop = 0;
+                openGenericModal(modalMap['#letter'].modal, modalMap['#letter'].content, '#letter');
+            };
+            window.closeLetterModal = () => closeGenericModal(modalMap['#letter'].modal, modalMap['#letter'].content);
             window.openBlogTargetSection = (sectionHash) => {
                 window.closeBlogModal();
                 setTimeout(() => {
@@ -15131,6 +15073,10 @@
 
             function activateSectionState(targetId) {
                 if (!targetId || targetId === '#') return;
+                if (targetId === '#letter') {
+                    window.openLetterModal();
+                    return;
+                }
                 if (targetId === '#blog') {
                     window.openBlogModal();
                     return;
@@ -15203,6 +15149,10 @@
             // Browser back/forward navigates cleanly between blog posts, blog list, and modals
             window.addEventListener('popstate', () => {
                 const h = window.location.hash || '';
+                if (h === '#letter') {
+                    window.openLetterModal();
+                    return;
+                }
                 if (h === '#blog') {
                     openGenericModal(modalMap['#blog'].modal, modalMap['#blog'].content, false);
                     if (typeof window.closeBlogReader === 'function') window.closeBlogReader(false);
@@ -15700,4 +15650,4 @@
     </svg>
 </body>
 
-</html>
+</html>  
